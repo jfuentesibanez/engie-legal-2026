@@ -30,6 +30,15 @@ Copia la frase tal cual. Si no lo encuentras, escribe «No encontrado». Nunca t
 No decides tú: al final, di qué debería mirar el abogado.</pre></div><h4>Pregunta de inicio</h4><div class="pbox"><button class="copy" type="button">Copiar</button><pre>Revisa este contrato con la checklist.</pre></div>
 <h2>Si acabáis pronto · Reto</h2>
 <p class="how">En la carpeta de vuestro equipo, «Reto · checklist completa» tiene la checklist entera y un prompt más largo. Probad si el agente aguanta con 17 o 18 criterios.</p>
+<h3>Reto Ética y Cumplimiento · regalos e invitaciones</h3>
+<p class="how">En la carpeta «Reto» de Ética y Cumplimiento, abrid el Excel de regalos con Copilot (o adjuntadlo en el chat) y pegad esto. Hay 6 incidencias escondidas: ¿cuántas encuentra?</p><div class="pbox"><button class="copy" type="button">Copiar</button><pre>El Excel tiene dos hojas: SAP_gastos (gastos de representación) y Declaraciones (regalos e invitaciones declarados). La regla es que toda atención o regalo de más de 150 € necesita aprobación previa.
+Cruza las dos hojas por fecha, empleado e importe, y dame una tabla con cada incidencia: tipo, ID del gasto, ID de la declaración y una frase que la explique. Busca:
+1. Gastos de SAP sin declaración.
+2. Declaraciones sin gasto en SAP.
+3. Importes distintos entre SAP y la declaración.
+4. Atenciones de más de 150 € sin aprobación previa. Mira el importe de SAP, no solo el declarado.
+5. Una misma persona que recibe varias atenciones en el mismo trimestre.
+No decides si es un incumplimiento: señala lo que debería revisar Cumplimiento.</pre></div>
 </main>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.parentElement.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)}));
