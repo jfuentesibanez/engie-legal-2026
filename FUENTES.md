@@ -1,5 +1,11 @@
 # Fuentes · Taller IA ENGIE Legal y Ética
 
+## Apertura: Perelman y Lean
+- **Perelman:** publicó la demostración de la conjetura de Poincaré en arXiv entre noviembre de 2002 y julio de 2003; la comunidad la dio por buena hacia 2006 tras unos tres años de comprobación. Foto reutilizada del deck de Roche Oftalmo.
+- **Poincaré en Lean (2026):** Qin, Liao, Chow y Khaitan, arXiv 2609.33842; también arXiv 2610.08329 (formalización asistida por IA). El kernel de Lean compila; la revisión semántica independiente estaba pendiente. La cifra de 4,7 millones de líneas es de prensa y no va en pantalla.
+- **Derecho en Lean:** Han, Takashima, Wei, Li y Genesereth, "Law And Order: Tax Law Autoformalization", arXiv 2610.02792 (2/10/2026). 66 % del mejor LLM frente a 100 % a nivel de casilla y formulario en 51 declaraciones de prueba; 26 formularios; más de 10.000 líneas de Lean. Leído solo el resumen. https://arxiv.org/pdf/2610.02792
+- **"LegalLean" (el texto que circula):** no he encontrado la fuente; no va en pantalla.
+
 ## Citas inventadas por IA
 - **Más de 1.300 casos en el mundo:** Damien Charlotin, base de datos *AI Hallucination Cases*, cifra dada a NPR en abril de 2026 (unos 800 en EE. UU.). Recogido en https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/ . La base crece a varios casos por día; comprobar la cifra el día antes.
 - **TSJ de Canarias:** multa a un abogado por un recurso con hasta 48 sentencias inexistentes sugeridas por IA (2026). Nota del CGPJ: https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Sala-de-Prensa/Archivo-de-notas-de-prensa/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA . La cuantía varía según la fuente (420–450 €), por eso no va en pantalla.
