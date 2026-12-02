@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De leerlo todo a decidir lo importante · ENGIE Legal y Ética</title>
+<style>
+:root {
+  --paper:#F6F7F8; --ink:#0B2341; --brass:#0079C8; --rust:#D0202E;
+  --grey:#6E7B87; --line:#D9DFE5; --paper-2:#ECEFF2; --ink-2:#1A3358;
+  --sans:"Optima","Gill Sans","Gill Sans MT","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body { font-family:var(--sans); background:var(--paper); color:var(--ink); overflow:hidden; cursor:pointer; user-select:none; transition:background .25s; }
+body.dark-slide { background:var(--ink); }
+.slide { position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:7vh 7vw; }
+.slide.on { display:flex; animation:entra .35s ease; }
+@keyframes entra { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.inner { max-width:1360px; width:100%; }
+
+/* type */
+.kicker { font-size:clamp(13px,1.3vw,19px); letter-spacing:.18em; text-transform:uppercase; color:var(--brass); margin-bottom:3vh; font-weight:700; }
+.gigante { font-size:clamp(40px,7vw,100px); line-height:1.06; letter-spacing:-.015em; font-weight:600; }
+.statement { font-size:clamp(30px,4.3vw,66px); line-height:1.24; letter-spacing:-.008em; font-weight:500; }
+.gigante strong, .statement strong { color:var(--brass); font-weight:inherit; }
+.gigante em, .statement em { font-style:italic; }
+.sub { font-size:clamp(18px,2.2vw,30px); color:var(--grey); margin-top:4vh; line-height:1.45; max-width:1150px; }
+.sub strong { color:var(--ink); font-weight:600; }
+.src { font-size:clamp(12px,1.05vw,15px); color:var(--grey); margin-top:3.5vh; letter-spacing:.02em; }
+.num { color:var(--brass); font-size:clamp(14px,1.3vw,17px); letter-spacing:.14em; margin-bottom:2vh; font-weight:700; }
+.it { font-style:italic; color:var(--grey); }
+.rust { color:var(--rust) !important; }
+
+/* dark slides */
+.negro, .chapter, .cover-dark { color:var(--paper); }
+.negro .sub, .chapter .sub { color:#AEB8C2; }
+.negro .sub strong, .chapter .sub strong { color:var(--paper); }
+.negro .gigante, .negro .statement { text-align:center; }
+.negro .inner { text-align:center; }
+.negro .gigante strong, .negro .statement strong, .negro .quote strong, .chapter .gigante strong { color:#00AAFF; }
+.negro .statement { font-size:clamp(36px,5.4vw,88px); line-height:1.16; }
+.negro .quote { font-size:clamp(30px,4.2vw,64px); }
+.split .statement, .split .quote { font-size:clamp(24px,3vw,44px) !important; }
+.negro .sub { margin-left:auto; margin-right:auto; }
+.chapter .kicker { color:var(--brass); }
+
+/* lists */
+.lista { list-style:none; margin-top:2vh; }
+.lista li { font-size:clamp(22px,2.9vw,40px); line-height:1.3; padding:1.5vh 0; border-top:1px solid var(--line); display:grid; grid-template-columns:3em 1fr; gap:1em; align-items:baseline; }
+.lista li:last-child { border-bottom:1px solid var(--line); }
+.lista .n { color:var(--brass); font-size:.6em; letter-spacing:.12em; font-weight:700; }
+.lista.compact li { font-size:clamp(19px,2.35vw,32px); padding:1.1vh 0; }
+.lista li small { display:block; grid-column:2; font-size:.62em; color:var(--grey); margin-top:-.6em; }
+.negro .lista li { border-color:#4A5866; }
+.lista.answers li { grid-template-columns:3em 1.15fr 1fr; font-size:clamp(18px,2.1vw,29px); }
+.lista.answers .ans { grid-column:3; grid-row:1 / span 2; align-self:center; font-size:.82em; font-weight:600; color:var(--brass); line-height:1.25; padding-left:1.2em; border-left:3px solid var(--brass); }
+
+.step { opacity:0; transform:translateY(14px); transition:opacity .35s ease, transform .35s ease; }
+.step.on { opacity:1; transform:none; }
+
+/* clippings: text "newspaper" cards */
+.clips { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2vw; margin-top:3vh; }
+.clips.two { grid-template-columns:repeat(2,1fr); }
+.clip { background:#fff; border:1px solid var(--line); padding:2.4vh 1.6vw 2vh; box-shadow:5px 7px 0 rgba(27,27,27,.10); }
+.clip:nth-child(1) { transform:rotate(-1.2deg); } .clip:nth-child(2) { transform:rotate(.9deg); } .clip:nth-child(3) { transform:rotate(-.6deg); }
+.clip .where { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--rust); font-weight:700; }
+.clip .hed { font-family:Georgia,"Times New Roman",serif; font-size:clamp(20px,2.2vw,32px); line-height:1.2; margin:1.2vh 0; font-weight:700; }
+.clip .dek { font-size:clamp(15px,1.4vw,20px); color:#555; line-height:1.45; }
+.clip .from { font-size:11px; color:var(--grey); margin-top:1.4vh; letter-spacing:.06em; }
+.tweet { background:#fff; border:1px solid var(--line); border-radius:20px; padding:3vh 2.5vw; width:min(1100px,82vw); margin:0 auto; box-shadow:0 14px 44px rgba(46,59,72,.13); }
+.tweet img { display:block; width:100%; height:auto; }
+
+/* two columns, compare */
+.dos { display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:start; margin-top:3vh; }
+.big-n { font-size:clamp(54px,8vw,120px); font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--brass); }
+.big-n.rust { color:var(--rust); }
+.big-l { font-size:clamp(18px,2vw,28px); color:var(--ink); margin-top:1.4vh; line-height:1.4; }
+
+/* quote */
+.quote { font-size:clamp(28px,3.8vw,56px); line-height:1.3; font-style:italic; }
+.quote .it-orig { display:block; font-size:.6em; color:var(--grey); margin-top:2.5vh; font-style:normal; }
+.quote .who { display:block; font-style:normal; font-size:.45em; color:var(--grey); margin-top:2.5vh; letter-spacing:.06em; }
+.negro .quote .who, .negro .quote .it-orig { color:#AEB8C2; }
+
+/* hands-up discussions */
+.practice-top .kicker { color:var(--rust); }
+.practice-scenario { font-size:clamp(15px,1.6vw,20px); color:var(--grey); margin-top:3vh; line-height:1.5; max-width:950px; }
+.practice-scenario b { color:var(--ink); text-transform:uppercase; letter-spacing:.12em; font-size:.75em; margin-right:.8em; }
+.practice-flow { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2vw; margin-top:3.5vh; counter-reset:opt; }
+.practice-flow span { border:1.5px solid var(--line); background:#fff; padding:2.2vh 1.3vw; font-size:clamp(17px,1.9vw,26px); line-height:1.35; counter-increment:opt; transition:all .35s; }
+.practice-flow span::before { content:counter(opt, upper-alpha); display:block; color:var(--brass); font-weight:700; font-size:.75em; letter-spacing:.14em; margin-bottom:.8vh; }
+.shift-practice:has(.practice-reveal.on) .practice-flow span[data-answer] { border-color:var(--brass); background:#E1F2FC; }
+.shift-practice:has(.practice-reveal.on) .practice-flow span:not([data-answer]) { opacity:.4; }
+.shift-practice.no-answer:has(.practice-reveal.on) .practice-flow span { opacity:1; }
+.practice-reveal { margin-top:3vh; border-left:3px solid var(--brass); padding-left:1.4vw; }
+.practice-reveal b { font-size:clamp(12px,1vw,14px); letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+.practice-reveal p { font-size:clamp(18px,2.1vw,28px); line-height:1.45; margin-top:.6vh; }
+.practice-reveal .practice-debate { color:var(--rust); font-style:italic; }
+
+/* exercises */
+.exercise { display:grid; grid-template-columns:1.35fr 1fr; gap:4vw; align-items:center; }
+.timer { border:2px solid var(--ink); padding:3vh 2vw; text-align:center; background:#fff; }
+.timer .t-clock { display:block; font-size:clamp(64px,9vw,140px); font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; }
+.timer .t-btn { margin-top:2vh; font:inherit; font-size:14px; letter-spacing:.14em; text-transform:uppercase; background:var(--ink); color:var(--paper); border:0; padding:1vh 1.6vw; cursor:pointer; }
+.timer.low .t-clock { color:var(--rust); }
+.timer.done { border-color:var(--rust); }
+.timer.done .t-clock { color:var(--rust); }
+.boxes { display:grid; grid-template-columns:1fr 1fr; gap:1vw; margin-top:3vh; }
+.boxes div { border:1px solid var(--line); background:#fff; padding:1.8vh 1.2vw; font-size:clamp(16px,1.7vw,24px); line-height:1.35; }
+.boxes div b { display:block; color:var(--brass); font-size:.7em; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.6vh; }
+.boxes div.new { border-color:var(--rust); }
+.boxes div.new b { color:var(--rust); }
+
+/* timeline (story) */
+.tl { margin-top:4vh; display:grid; gap:2.2vh; }
+.tl div { display:grid; grid-template-columns:7em 1fr; gap:2vw; font-size:clamp(17px,2vw,26px); line-height:1.3; align-items:baseline; }
+.tl div span:first-child { color:var(--brass); font-weight:700; letter-spacing:.04em; }
+
+/* question slides */
+.question .statement { max-width:1000px; }
+.qmark { position:absolute; right:6vw; bottom:4vh; font-size:min(34vw,420px); line-height:.8; color:var(--paper-2); font-weight:600; z-index:-1; }
+
+/* cover */
+.cover .gigante { font-size:clamp(44px,7.4vw,108px); }
+.cover-logos { position:absolute; left:7vw; bottom:7vh; display:flex; align-items:center; gap:2.2vw; }
+.cover-logos img { height:clamp(34px,5vh,58px); width:auto; display:block; }
+.cover-logos .hair { width:1px; height:clamp(34px,5vh,58px); background:var(--line); }
+.presenter { color:var(--ink); font-size:clamp(17px,1.8vw,23px); margin-top:4vh; }
+.presenter span { color:var(--grey); margin-left:1em; }
+
+/* agenda */
+.agenda li, .lista.labels li { grid-template-columns:8em 1fr; }
+.agenda li .n { font-size:.55em; }
+
+/* chrome */
+#barra { position:fixed; left:0; top:0; height:3px; background:var(--brass); width:0; transition:width .3s; z-index:10; }
+#pag { position:fixed; right:2vw; bottom:2vh; font-size:12px; color:var(--grey); letter-spacing:.1em; z-index:10; }
+.foot { position:fixed; left:2vw; bottom:2vh; font-size:11px; color:var(--grey); letter-spacing:.14em; text-transform:uppercase; z-index:10; display:flex; align-items:center; gap:10px; }
+.foot img { height:16px; width:auto; opacity:.8; }
+body.dark-slide .foot img { filter:invert(1) brightness(1.6); opacity:.6; }
+.deck-controls { position:fixed; right:2vw; top:2vh; display:flex; gap:6px; opacity:0; transition:opacity .3s; z-index:20; }
+body.controls-visible .deck-controls { opacity:1; }
+.deck-controls button { font:inherit; font-size:12px; background:rgba(27,27,27,.75); color:var(--paper); border:0; padding:6px 10px; cursor:pointer; }
+.blackout { position:fixed; inset:0; background:#000; display:none; z-index:50; }
+body.is-blackout .blackout { display:block; }
+.deck-dialog { margin:auto; border:0; padding:3vh 2.5vw; max-width:640px; width:90vw; max-height:80vh; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+.deck-dialog::backdrop { background:rgba(0,0,0,.5); }
+.dialog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:2vh; }
+.dialog-head button, .chapter-links button { font:inherit; background:none; border:0; cursor:pointer; }
+.chapter-links { display:grid; gap:4px; }
+.chapter-links button { text-align:left; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.shortcuts { display:grid; grid-template-columns:9em 1fr; gap:8px; font-size:14px; }
+.shortcuts dt { font-weight:700; }
+
+
+/* CRT flicker (Ferrovial engine), recoloured in ENGIE blue */
+.crt-accent { --crt-color:#0079C8; --crt-stripe:#005A99;
+  position:relative; display:inline-block; white-space:nowrap; padding-inline-end:.12em; margin-inline-end:-.12em; padding-block:.14em; margin-block:-.14em;
+  color:var(--crt-color); -webkit-text-fill-color:transparent;
+  background:repeating-linear-gradient(0deg,var(--crt-color) 0px,var(--crt-color) 2px,var(--crt-stripe) 2px,var(--crt-stripe) 3px);
+  -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 5px #0079C825); }
+.negro .crt-accent, .chapter .crt-accent { --crt-color:#00AAFF; --crt-stripe:#0088CC; }
+.crt-accent.crt-rust { --crt-color:#D0202E; --crt-stripe:#9E1822; }
+.crt-accent::before,.crt-accent::after { content:attr(data-text); position:absolute; inset:.14em 0; pointer-events:none; opacity:0; background:none; -webkit-text-fill-color:currentColor; }
+.crt-accent::before { color:#1FB8B2; text-shadow:2px 0 #1FB8B270; }
+.crt-accent::after { color:#D4307F; text-shadow:-2px 0 #D4307F70; }
+.slide.on .crt-accent { animation:crt-signal 8.6s steps(1,end) .8s infinite, crt-scan 6.7s linear infinite; }
+.slide.on .crt-accent::before { animation:crt-tear-cyan 5.9s steps(1,end) .9s infinite; }
+.slide.on .crt-accent::after { animation:crt-tear-magenta 7.7s steps(1,end) 1.05s infinite; }
+@keyframes crt-scan { to { background-position:0 12px; } }
+@keyframes crt-signal { 0%,5.5%,19%,100% { transform:none; } 1% { transform:translateX(.012em) skewX(-2deg); filter:brightness(1.25); } 2.4% { transform:translateX(-.01em) skewX(1deg); filter:brightness(.8); } 3.5% { transform:none; filter:brightness(1.15); } 17.5% { transform:skewX(-1deg); filter:brightness(1.2); } }
+@keyframes crt-tear-cyan { 0%,7%,100% { opacity:0; transform:none; clip-path:inset(0); } 1% { opacity:.85; transform:translateX(-.045em); clip-path:inset(15% 0 62% 0); } 3% { opacity:.7; transform:translateX(.035em); clip-path:inset(63% 0 17% 0); } 5% { opacity:.5; transform:translateX(-.02em); clip-path:inset(38% 0 49% 0); } }
+@keyframes crt-tear-magenta { 0%,6%,100% { opacity:0; transform:none; clip-path:inset(0); } 1% { opacity:.8; transform:translateX(.045em); clip-path:inset(58% 0 18% 0); } 2.8% { opacity:.65; transform:translateX(-.03em); clip-path:inset(23% 0 62% 0); } 4.5% { opacity:.4; transform:translateX(.02em); clip-path:inset(76% 0 10% 0); } }
+@media (prefers-reduced-motion:reduce) { .crt-accent { background:none; -webkit-text-fill-color:currentColor; filter:none; animation:none !important; } }
+
+/* Full-bleed photos with a slow Ken Burns zoom */
+.slide.foto { padding:0; background:#0B1A2E; }
+.slide.foto > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.slide.foto.contain > img { object-fit:contain; padding:5vh 5vw 9vh; }
+.slide.foto.claro { background:#fff; }
+.slide.foto.contain:not(:has(.cap))::after { display:none; }
+.slide.foto.on > img { animation:kenburns 14s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes kenburns { from { transform:scale(1.14); filter:brightness(.6); } 25% { filter:brightness(1); } to { transform:scale(1); } }
+.foto .cap { position:absolute; left:6vw; bottom:9vh; max-width:70vw; color:#F6F7F8; font-size:clamp(22px,3vw,42px); line-height:1.2; font-weight:600; text-shadow:0 3px 18px rgba(0,0,0,.85); }
+.foto .cap small { display:block; font-size:.45em; letter-spacing:.16em; text-transform:uppercase; color:#00AAFF; margin-bottom:1.2vh; font-weight:700; }
+.credit { position:absolute; right:2vw; bottom:5vh; font-size:10px; color:rgba(247,244,238,.6); letter-spacing:.04em; z-index:3; }
+.split .credit, .slide:not(.foto):not(.zoomtour) .credit { color:var(--grey); }
+
+/* Split: photo with slow zoom on the left, text on the right */
+.split { display:grid; grid-template-columns:40% 1fr; gap:5vw; align-items:center; width:100%; max-width:1280px; }
+.split .ph { height:72vh; overflow:hidden; background:#000; box-shadow:8px 10px 0 rgba(27,27,27,.12); }
+.split .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.slide.on .split .ph img { animation:kenburns 16s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Zoom tour: each click flies the camera to a detail */
+.slide.zoomtour { background:#0B1A2E; padding:5vh 4vw 11vh; flex-direction:column; }
+.zt-clip { display:inline-block; overflow:hidden; line-height:0; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.zt-img { display:block; max-height:72vh; max-width:88vw; width:auto; height:auto; transform-origin:50% 50%; transition:transform 1.6s cubic-bezier(.65,0,.25,1); }
+.zt-cap { margin-top:3vh; color:#F6F7F8; font-size:clamp(20px,2.6vw,38px); line-height:1.3; text-align:center; max-width:1000px; min-height:2.6em; }
+.zt-cap b { color:#00AAFF; font-weight:600; }
+.zt-cap small { display:block; font-size:.5em; letter-spacing:.16em; text-transform:uppercase; color:#AEB8C2; margin-bottom:.8vh; }
+.zoomtour .step.zt { display:none; }
+.zoomtour.sheet .zt-clip { display:flex; align-items:center; justify-content:center; width:min(72vw,1150px); height:70vh; background:#F6F7F8; }
+.zoomtour.sheet .zt-img { width:100%; max-width:none; max-height:none; flex:none; }
+.surnames { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; margin-top:4vh; }
+.surnames div { background:#fff; border:1px solid var(--line); padding:2.2vh 1.2vw; }
+.surnames b { display:block; font-size:clamp(20px,2.3vw,32px); font-weight:600; }
+.surnames span { font-size:clamp(13px,1.2vw,16px); color:var(--grey); }
+
+.objective { border-left:4px solid var(--brass); padding-left:2vw; }
+/* illustration slot: a square image on the right; the text narrows only once the file has loaded */
+.art { position:absolute; right:5vw; top:50%; transform:translateY(-50%); height:min(68vh,36vw); aspect-ratio:1; object-fit:contain; opacity:.78; pointer-events:none; z-index:0;
+  -webkit-mask-image:repeating-linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.5) 2px 3px),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); mask-image:repeating-linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.5) 2px 3px),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); -webkit-mask-composite:source-in; mask-composite:intersect;
+  filter:drop-shadow(1.5px 0 0 rgba(31,184,178,.32)) drop-shadow(-1.5px 0 0 rgba(212,48,127,.26)); }
+.slide.on .art { animation:art-glitch 9.3s steps(1,end) 1.4s infinite; }
+@keyframes art-glitch {
+  0%,3%,47%,100% { transform:translateY(-50%); opacity:.78; filter:drop-shadow(1.5px 0 0 rgba(31,184,178,.32)) drop-shadow(-1.5px 0 0 rgba(212,48,127,.26)); }
+  1% { transform:translate(4px,-50%); opacity:.6; filter:drop-shadow(6px 0 0 rgba(31,184,178,.5)) drop-shadow(-6px 0 0 rgba(212,48,127,.45)); }
+  2% { transform:translate(-3px,-50%); opacity:.85; filter:drop-shadow(-4px 0 0 rgba(31,184,178,.45)) drop-shadow(4px 0 0 rgba(212,48,127,.4)); }
+  46% { transform:translate(2px,-50%); opacity:.66; filter:drop-shadow(3px 0 0 rgba(31,184,178,.45)) drop-shadow(-3px 0 0 rgba(212,48,127,.4)); } }
+.slide.has-art .inner { position:relative; z-index:1; }
+/* the real chart: full-bleed canvas, caption top left */
+.slide.tower { padding:0; }
+.tw-canvas { position:absolute; inset:0; width:100%; height:100%; }
+.tw-cap { position:absolute; left:6vw; top:11vh; width:46vw; color:#F6F7F8; font-size:clamp(24px,3.3vw,50px); line-height:1.2; }
+.tw-cap small { display:block; font-size:.42em; letter-spacing:.16em; text-transform:uppercase; color:#AEB8C2; margin-bottom:1vh; }
+.tw-cap b { color:#00AAFF; font-weight:600; } .tw-cap b.r { color:#E5484D; }
+.tower .step.tw { display:none; }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:2.6vw; margin-top:3vh; }
+.trio div { border-top:3px solid var(--grey); padding-top:1.6vh; }
+.trio small { display:block; font-size:clamp(11px,1vw,14px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); margin-bottom:.8vh; }
+.trio b { display:block; font-size:clamp(24px,2.8vw,42px); font-weight:600; line-height:1.1; color:var(--ink); }
+.trio span { display:block; margin-top:1.5vh; font-size:clamp(14px,1.4vw,21px); line-height:1.3; color:var(--ink); }
+.trio span i { display:block; font-style:normal; font-size:.62em; letter-spacing:.15em; text-transform:uppercase; color:var(--grey); margin-bottom:.25vh; }
+.trio .bad { border-color:var(--rust); } .trio .bad b { color:var(--rust); }
+.trio .good { border-color:var(--brass); } .trio .good b { color:var(--brass); }
+.mult { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:1.4vw; align-items:start; margin-top:4.5vh; }
+.mult div { border-top:3px solid var(--brass); padding-top:1.4vh; }
+.mult b { display:block; font-size:clamp(19px,2.1vw,30px); letter-spacing:.08em; text-transform:uppercase; color:var(--brass); font-weight:700; }
+.mult span { display:block; font-size:clamp(15px,1.5vw,22px); color:var(--ink); margin-top:.8vh; line-height:1.3; }
+.mult i { font-style:normal; font-size:clamp(26px,3.2vw,48px); color:var(--grey); line-height:1.4; }
+.tower .src { position:absolute; left:6vw; bottom:4.5vh; margin:0; color:#8794A1; max-width:46vw; }
+.slide.has-art .inner > * { max-width:min(100%,50vw); }
+.objective .statement { font-size:clamp(28px,4vw,60px); }
+.obj-out { display:inline-block; margin-top:3.5vh; font-size:clamp(14px,1.4vw,20px); letter-spacing:.14em; text-transform:uppercase; color:var(--brass); font-weight:700; border:1.5px solid var(--brass); padding:1vh 1.2vw; }
+.bundle { display:grid; grid-template-columns:repeat(5,1fr); gap:1vw; margin-top:4vh; }
+.bundle div { border:1.5px solid var(--line); background:#fff; padding:2.4vh 1vw; text-align:center; font-size:clamp(16px,1.8vw,26px); line-height:1.3; transition:all .4s; }
+.bundle div.ai { border-color:var(--brass); background:#E1F2FC; }
+
+.slide.film { background:#000; flex-direction:column; padding:0; }
+.film .frame { position:absolute; inset:0; background:#000 center/cover no-repeat; }
+.film .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.film .play { position:absolute; inset:0; margin:auto; width:fit-content; height:fit-content; font:inherit; font-size:clamp(16px,1.6vw,22px); letter-spacing:.08em; background:rgba(27,27,27,.85); color:#F6F7F8; border:1.5px solid #00AAFF; padding:1.6vh 2vw; cursor:pointer; }
+.film .play:hover { background:#0079C8; }
+.film .film-cap { position:absolute; left:0; right:0; bottom:6vh; z-index:2; pointer-events:none; text-shadow:0 2px 10px #000; color:#E6EAEE; font-size:clamp(13px,1.2vw,16px); letter-spacing:.06em; text-align:center; }
+.film .film-cap b { color:#F6F7F8; }
+
+.rail { position:fixed; top:2.2vh; left:0; right:0; display:none; justify-content:center; gap:2.2vw; z-index:9; font-size:clamp(10px,.9vw,13px); letter-spacing:.14em; text-transform:uppercase; color:var(--grey); pointer-events:none; }
+.rail.on { display:flex; }
+.rail span { opacity:.55; }
+.rail span.now { opacity:1; color:#0079C8; font-weight:700; border-bottom:2px solid #0079C8; padding-bottom:3px; }
+body.dark-slide .rail span { color:#AEB8C2; }
+body.dark-slide .rail span.now { color:#00AAFF; border-color:#00AAFF; }
+
+/* Time journey (from the Ferrovial deck) */
+.slide.viaje { padding:0; background:#000; }
+.vj-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.vj-hud { position:absolute; top:6vh; left:50%; transform:translateX(-50%); text-align:center; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.viaje.zoomed .vj-hud, .viaje.zoomed .vj-minimap { opacity:0; }
+.vj-year { font-weight:600; font-size:clamp(3.2rem,7.5vw,6.5rem); color:#F6F7F8; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; transition:filter .3s ease; }
+.vj-year.traveling { filter:blur(1.5px); }
+.vj-year.pop { animation:vjPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes vjPop { 0% { transform:scale(.96); } 100% { transform:scale(1); } }
+.vj-underline { width:120px; height:3px; border-radius:2px; background:#00AAFF; margin:14px auto 0; transition:width .5s ease; }
+.vj-hud.traveling .vj-underline { width:320px; }
+.vj-minimap { position:absolute; bottom:9vh; left:50%; transform:translateX(-50%); width:min(70vw,980px); height:60px; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.vj-track { position:absolute; top:24px; left:0; width:100%; height:2px; background:rgba(248,248,246,.18); }
+.vj-tick { position:absolute; top:17px; width:2px; height:16px; background:rgba(248,248,246,.4); transform:translateX(-50%); opacity:0; transition:opacity .8s ease; }
+.vj-lbl { position:absolute; top:40px; transform:translateX(-50%); font:500 11px var(--sans); letter-spacing:.08em; color:#8a8a93; white-space:nowrap; opacity:0; transition:opacity .8s ease; }
+.vj-tick.visited, .vj-lbl.visited { opacity:1; }
+.vj-lbl.current { color:#F6F7F8; font-weight:700; }
+.vj-cursor { position:absolute; top:25px; width:14px; height:14px; border-radius:50%; background:#00AAFF; transform:translate(-50%,-50%); box-shadow:0 0 0 5px rgba(0,170,255,.18),0 0 18px rgba(0,170,255,.6); }
+.vj-flash { position:absolute; inset:0; z-index:4; pointer-events:none; background:#fff; opacity:0; }
+.vj-flash.active { animation:vjFlash .35s ease-out; }
+@keyframes vjFlash { 0% { opacity:.45; } 100% { opacity:0; } }
+.travel-fallback { display:none; position:absolute; inset:0; background:linear-gradient(0deg,#000b,#0005),url('img/viaje-rome.jpg?v=colosseo') center/cover; align-items:center; justify-content:center; font-size:clamp(60px,14vw,180px); color:#fff; font-weight:600; }
+.viaje.fallback .travel-fallback { display:flex; }
+.viaje.fallback .vj-canvas,.viaje.fallback .vj-hud,.viaje.fallback .vj-minimap { display:none; }
+
+.how { display:grid; grid-template-columns:1fr auto; gap:5vw; align-items:center; }
+.qr { text-align:center; }
+.qr img { width:min(24vw,300px); height:auto; display:block; border:1px solid var(--line); }
+.qr small { display:block; margin-top:1.4vh; font-size:clamp(12px,1.1vw,16px); color:var(--grey); letter-spacing:.04em; }
+.act-tag { display:inline-block; background:#0079C8; color:#fff; font-size:clamp(13px,1.3vw,19px); letter-spacing:.14em; text-transform:uppercase; font-weight:700; padding:.9vh 1.2vw; margin-bottom:3vh; }
+
+.chapter .inner { max-width:none; padding-right:36vw; }
+.act-num { position:absolute; right:7vw; top:50%; transform:translateY(-50%); font-size:min(56vh,21vw); font-weight:600; line-height:1; letter-spacing:.02em; font-family:Georgia,"Times New Roman",serif; }
+.act-num .crt-accent { --crt-color:#00AAFF; --crt-stripe:#0077B3; background:repeating-linear-gradient(0deg,var(--crt-color) 0px,var(--crt-color) 5px,var(--crt-stripe) 5px,var(--crt-stripe) 8px); -webkit-background-clip:text; background-clip:text; }
+.slide.on .act-num .crt-accent { animation:crt-signal 3.4s steps(1,end) .4s infinite, crt-scan 2.2s linear infinite; }
+.slide.on .act-num .crt-accent::before { animation:crt-tear-cyan 2.9s steps(1,end) .5s infinite; }
+.slide.on .act-num .crt-accent::after { animation:crt-tear-magenta 3.7s steps(1,end) .65s infinite; }
+
+.film.playing .film-cap { display:none; }
+.film video { object-fit:contain; }
+
+/* Photo zoom tours are full-bleed; the caption sits on the image */
+.zoomtour:not(.sheet) { padding:0; }
+.zoomtour:not(.sheet) .zt-clip { position:absolute; inset:0; display:block; box-shadow:none; }
+.zoomtour:not(.sheet) .zt-img { width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; }
+.zoomtour:not(.sheet) .zt-cap { position:absolute; left:0; right:0; bottom:0; margin:0; max-width:none; padding:16vh 8vw 9vh; background:linear-gradient(0deg,rgba(15,20,26,.92),rgba(15,20,26,.55) 55%,transparent); font-size:clamp(24px,3.2vw,48px); z-index:2; }
+.zoomtour.framed-tour .zt-clip { width:min(100vw, 177.68vh); aspect-ratio:1672/941; height:auto; margin:auto; }
+@media (prefers-reduced-motion:reduce) { .framed-tour .zt-img { transition:none; } }
+
+
+.foto .cap.big { left:0; right:0; bottom:auto; top:9vh; transform:none; max-width:none; text-align:center; font-size:clamp(44px,7.5vw,124px); letter-spacing:-.01em; text-shadow:0 4px 40px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6); }
+.slide.foto:has(.cap.big) > img { filter:brightness(.75); }
+
+.slide.foto::after { content:''; position:absolute; left:0; right:0; bottom:0; height:38vh; background:linear-gradient(0deg,rgba(15,20,26,.9),transparent); pointer-events:none; }
+.foto .cap, .foto .credit { z-index:2; }
+
+.bars { margin-top:3.5vh; display:grid; gap:1.5vh; }
+.bars .row { display:grid; grid-template-columns:19em 1fr; gap:1.4vw; align-items:center; font-size:clamp(17px,1.9vw,27px); }
+.bars .row span:first-child { text-align:right; }
+.bars .bar { height:3.6vh; background:#6E7B87; position:relative; width:calc(var(--v) * 1%); min-width:4px; }
+.bars .bar b { position:absolute; left:calc(100% + .5em); top:50%; transform:translateY(-50%); font-weight:700; white-space:nowrap; }
+.bars .row.hot .bar { background:#D0202E; } .bars .row.hot span:first-child { color:#D0202E; font-weight:700; }
+.bars .row.cool .bar { background:#0079C8; } .bars .row.cool span:first-child { color:#0079C8; font-weight:700; }
+
+.typed { min-height:2.4em; }
+.typed::after { content:'▍'; color:#00AAFF; animation:blink 1s steps(1) infinite; margin-left:.05em; }
+.typed.done::after { opacity:0; animation:none; }
+@keyframes blink { 50% { opacity:0; } }
+
+.slide.five > img { filter:brightness(.6) saturate(.85); }
+.slide.five.on > img { animation:fivepush 40s linear both; }
+@keyframes fivepush { from { transform:scale(1); } to { transform:scale(1.18); } }
+.five-text { position:absolute; left:7vw; right:7vw; bottom:12vh; z-index:2; color:#F6F7F8; text-align:left; }
+.five-text .quote { font-size:clamp(30px,4.6vw,72px); text-shadow:0 3px 26px rgba(0,0,0,.75); max-width:15em; }
+.five-text .sub { color:#E6EAEE; text-shadow:0 2px 14px rgba(0,0,0,.8); }
+.five-text .sub strong { color:#fff; }
+
+.beats { min-height:3.2em; display:flex; align-items:flex-end; }
+.beats p { display:none; font-size:clamp(30px,4.6vw,72px); line-height:1.22; text-shadow:0 3px 26px rgba(0,0,0,.75); max-width:16em; }
+.beats p { font-style:italic; }
+.beats p.now { display:block; animation:entra .5s ease; }
+
+@media (max-width:760px) {
+  .clips, .practice-flow, .dos, .exercise, .boxes, .split, .surnames { grid-template-columns:1fr; }
+  .split .ph { height:36vh; }
+  .slide { overflow-y:auto; align-items:flex-start; }
+}
+
+/* The newer clipping lands over the original report on the presenter's cue. */
+.klarna-press { background:radial-gradient(ellipse at 45% 46%,#38424a,#1c252c 78%); }
+.press-stack { display:grid; place-items:center; width:100%; isolation:isolate; }
+.press-cut { grid-area:1/1; width:min(70vw,940px); box-sizing:border-box; padding:clamp(17px,3.1vw,48px); background:white; color:#17212b; text-align:left; box-shadow:0 2px 1px #0002,0 18px 50px #0005; transform:rotate(-1.6deg); transition:transform .65s ease,filter .65s ease; }
+.press-cut header { display:flex; align-items:baseline; justify-content:space-between; gap:1em; border-bottom:2px solid currentColor; padding-bottom:1.2vh; margin-bottom:2.7vh; }
+.press-cut a { color:inherit; font-weight:700; font-size:clamp(16px,2vw,32px); text-decoration:none; }
+.press-cut time { font-size:clamp(12px,1.35vw,19px); }
+.press-cut img { display:block; width:100%; max-height:36vh; object-fit:contain; object-position:left; }
+.press-cut p { margin:2.4vh 0 0; font:clamp(15px,1.55vw,24px)/1.35 Georgia,serif; }
+.press-cut.step { visibility:hidden; transform:translate(7%,-8%) rotate(4deg) scale(1.04); transition:opacity .45s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility .45s; }
+.press-cut.step.on { visibility:visible; transform:translate(3%,5%) rotate(.8deg); }
+.press-stack:has(.step.on) .press-cut:first-child { transform:translate(-5%,-8%) rotate(-4deg) scale(.96); filter:brightness(.83); }
+@media (max-width:760px) { .press-cut { width:83vw; } }
+@media (prefers-reduced-motion:reduce) { .press-cut,.press-cut.step { transition:none; } }
+/* Archive portrait, Act III */
+.slide.foto.olivetti-portrait { overflow:hidden; background:#17191b; }
+.slide.olivetti-portrait > img { width:68%; object-position:50% 21%; transform-origin:45% 27%; }
+.slide.olivetti-portrait::after { inset:0; height:100%; background:linear-gradient(90deg,transparent 36%,rgba(23,25,27,.32) 48%,#17191b 68%); }
+.olivetti-words { position:absolute; z-index:2; left:54%; right:5%; top:50%; transform:translateY(-50%); color:#fff; }
+.olivetti-words blockquote { font-size:clamp(24px,min(3.45vw,6.2vh),64px); line-height:1.15; font-style:italic; text-wrap:pretty; }
+.olivetti-words p { margin-top:2.8vh; font-size:clamp(15px,min(1.55vw,3.5vh),29px); line-height:1.4; color:#d4d6d5; }
+.olivetti-words figcaption { margin-top:3.2vh; font-size:clamp(12px,1.05vw,20px); font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+@media (max-aspect-ratio:1/1) {
+  .slide.olivetti-portrait > img { width:100%; object-position:50% 12%; }
+  .slide.olivetti-portrait::after { background:linear-gradient(0deg,#17191b 2%,rgba(23,25,27,.94) 28%,rgba(23,25,27,.72) 47%,transparent 67%); }
+  .olivetti-words { left:7%; right:7%; top:auto; bottom:11%; transform:none; }
+  .olivetti-words blockquote { font-size:clamp(20px,min(6.4vw,4vh),44px); }
+  .olivetti-words p, .olivetti-words figcaption { margin-top:1.6vh; }
+}
+@media (prefers-reduced-motion:reduce) { .slide.olivetti-portrait.on > img { animation:none; } }
+/* A single example follows each audience response. */
+.cdp-task-examples { display:grid; margin-top:4vh; }
+.cdp-task-examples .step { grid-area:1 / 1; visibility:hidden; border-left:3px solid var(--brass); padding-left:1em; font-size:clamp(22px,2.55vw,40px); line-height:1.32; text-wrap:pretty; }
+.cdp-task-examples .step.on:not(:has(~ .on)) { visibility:visible; }
+.cdp-task-examples small { display:block; margin-bottom:.6em; color:var(--brass); font-size:.56em; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+/* Illustrated responsibilities, revealed in speaking order. */
+.role-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.4vw; margin-top:3vh; list-style:none; }
+.role-gallery li { font-size:clamp(16px,1.55vw,24px); line-height:1.32; }
+.role-gallery li:not(.on) { visibility:hidden; }
+.role-gallery li::before { content:""; display:block; width:min(100%,23vh); aspect-ratio:1; margin-bottom:1.3vh; background:url('img/art-roles.webp') var(--spot) / 200% 200% no-repeat; mask-image:radial-gradient(ellipse closest-side,#000 82%,transparent 110%); }
+.role-gallery b { display:block; color:var(--brass); text-transform:uppercase; letter-spacing:.12em; font-size:.78em; margin-bottom:.45em; }
+@media (max-width:700px) and (orientation:portrait) {
+  .role-gallery { grid-template-columns:1fr 1fr; gap:2vh 5vw; }
+  .role-gallery li::before { width:min(100%,13vh); }
+  .illustrated-roles .statement { font-size:clamp(24px,6.5vw,38px); }
+}
+/* Keep the steam anchored to the crema as the photograph is cropped. */
+.slide.espresso-break { overflow:hidden; }
+.espresso-scene { position:absolute; top:50%; left:68%; width:max(100vw,calc(100vh * 1672 / 941)); aspect-ratio:1672/941; transform:translate(-68%,-50%); isolation:isolate; }
+.espresso-scene > img:first-child { display:block; width:100%; }
+.espresso-steam { position:absolute; left:57%; top:6%; width:16%; height:42%; mix-blend-mode:screen; }
+.espresso-break .gigante { position:absolute; left:9vw; top:45%; z-index:2; color:#fff9ee; text-shadow:0 2px 18px #23170d80; }
+@media (max-aspect-ratio:1/1) { .espresso-break .gigante { top:12%; left:7vw; } }
+@media (prefers-reduced-motion:reduce) { .espresso-steam { display:none; } }
+
+/* ENGIE accents */
+#barra { background:linear-gradient(90deg,#00AAFF,#23D2B5); }
+.cover::after { content:''; position:absolute; left:0; right:0; bottom:0; height:10px; background:linear-gradient(90deg,#00AAFF,#23D2B5); }
+.cover .brand { position:absolute; right:6vw; top:8vh; height:clamp(44px,8vh,90px); width:auto; }
+.foot img.logo { height:15px; opacity:1; filter:none; }
+.foot img.logo.w, body.dark-slide .foot img.logo.b { display:none; }
+body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
+.prompt { font-family:"SF Mono",Menlo,"Courier New",monospace; font-size:clamp(14px,1.45vw,20px); line-height:1.5; background:#fff; border:1px solid var(--line); padding:2.4vh 1.8vw; }
+.prompt.bad { border-left:4px solid var(--rust); color:var(--grey); }
+.prompt.good { border-left:4px solid var(--brass); }
+.prompt small { display:block; font-family:var(--sans); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:1.2vh; }
+.prompt.bad small { color:var(--rust); } .prompt.good small { color:var(--brass); }
+.trio.cases span { font-size:clamp(13px,1.3vw,19px); }
+
+/* restructure: quiz with four options, tables, matrix, solution card */
+.practice-flow.four { grid-template-columns:repeat(4,1fr); }
+.statement.quiz { font-size:clamp(26px,3.4vw,50px); }
+.tabla { width:100%; border-collapse:collapse; margin-top:2.6vh; font-size:clamp(12px,1.3vw,19px); }
+.tabla th { text-align:left; font-size:.7em; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); padding:.9vh .8vw; border-bottom:2px solid var(--ink); }
+.tabla td { padding:1.1vh .8vw; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.3; color:var(--ink); }
+.tabla td:first-child { font-weight:700; white-space:nowrap; }
+.tabla.vs td:nth-child(2) { color:var(--grey); }
+.tabla.vs td:nth-child(3) { font-weight:600; }
+.matriz { display:grid; grid-template-columns:2.2em 1fr 1fr; grid-template-rows:1fr 1fr auto; gap:8px; height:46vh; margin-top:2.4vh; }
+.matriz .ax-y { grid-row:1 / 3; grid-column:1; writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+.matriz .q { border:1px solid var(--line); background:#fff; padding:1.6vh 1.2vw; display:flex; flex-wrap:wrap; align-content:flex-start; gap:.6vw; }
+.matriz .q b { width:100%; font-size:clamp(12px,1vw,15px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); margin-bottom:.4vh; }
+.matriz .q-ya { grid-row:1; grid-column:2; border-color:#0079C8; border-width:2px; } .matriz .q-ya b { color:#0079C8; }
+.matriz .q-pr { grid-row:1; grid-column:3; }
+.matriz .q-si { grid-row:2; grid-column:2; }
+.matriz .q-no { grid-row:2; grid-column:3; border-color:var(--rust); } .matriz .q-no b { color:var(--rust); }
+.matriz .ax-x { grid-row:3; grid-column:2 / 4; text-align:right; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+.matriz .leyenda { grid-row:3; grid-column:2; display:flex; gap:.6vw; }
+.chip { display:inline-block; padding:.5vh .8vw; font-size:clamp(12px,1.15vw,17px); color:#fff; border-radius:2px; height:fit-content; }
+.chip.ef { background:#6E7B87; } .chip.mj { background:#0079C8; } .chip.vn { background:#14967F; }
+.ficha { display:grid; grid-template-columns:repeat(4,1fr); gap:.9vw; margin-top:2.6vh; }
+.ficha div { border:1px solid var(--line); background:#fff; padding:1.4vh 1vw; font-size:clamp(11px,1.05vw,15px); line-height:1.3; color:var(--grey); }
+.ficha div i { font-style:normal; display:block; font-size:.8em; font-weight:700; letter-spacing:.14em; color:var(--brass); }
+.ficha div b { display:block; color:var(--ink); font-size:1.25em; margin:.3vh 0 .4vh; }
+.ficha div.new { border-color:var(--rust); } .ficha div.new i { color:var(--rust); }
+@media (max-width:760px) { .practice-flow.four, .ficha { grid-template-columns:1fr 1fr; } }
+
+/* explanatory slides */
+.arbol { display:grid; grid-template-columns:1.05fr 4vw 1.25fr; column-gap:1vw; margin-top:1.5vh; align-items:stretch; }
+.arbol .aq { background:var(--ink); color:#fff; padding:1.5vh 1.2vw; font-size:clamp(14px,1.55vw,22px); font-weight:600; display:flex; align-items:center; gap:.9vw; }
+.arbol .aq i { font-style:normal; background:#00AAFF; color:var(--ink); border-radius:50%; width:1.8em; height:1.8em; flex:none; display:grid; place-items:center; font-size:.85em; }
+.arbol .aa { align-self:center; text-align:center; font-size:clamp(11px,.95vw,14px); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0079C8; border-bottom:2px solid #0079C8; padding-bottom:.3vh; }
+.arbol .ar { background:#E1F2FC; border-left:4px solid #0079C8; padding:1.1vh 1vw; }
+.arbol .ar small { display:block; font-size:clamp(10px,.8vw,12px); letter-spacing:.16em; text-transform:uppercase; color:#0079C8; font-weight:700; }
+.arbol .ar b { display:block; font-size:clamp(15px,1.6vw,23px); color:var(--ink); line-height:1.2; }
+.arbol .ar span { display:block; font-size:clamp(11px,1.05vw,15px); color:var(--grey); margin-top:.2vh; }
+.arbol .ar.hot { background:#0079C8; } .arbol .ar.hot * { color:#fff !important; }
+.arbol .an { grid-column:1 / -1; width:fit-content; font-size:clamp(10px,.85vw,12px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); padding:.4vh 0 .4vh 2.2vw; border-left:2px solid var(--line); margin-left:1.6vw; }
+.arbol .an + .aq { margin-top:0; }
+.arbol .an { opacity:0; transition:opacity .35s ease; } .arbol .an:has(+ .aq.on) { opacity:1; }
+.niveles { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4vw; margin-top:1vh; }
+.niveles > div { border:1.5px solid var(--line); background:#fff; display:flex; flex-direction:column; }
+.niveles header { background:#3D5068; color:#fff; padding:1.4vh 1.2vw; }
+.niveles > div:nth-child(2) header { background:var(--ink); }
+.niveles .hot { border-color:#0079C8; } .niveles .hot header { background:#0079C8; }
+.niveles header small { display:block; font-size:clamp(10px,.85vw,13px); letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+.niveles header b { display:block; font-size:clamp(16px,1.7vw,25px); line-height:1.2; margin-top:.3vh; }
+.niveles p { padding:1.2vh 1.2vw 0; font-size:clamp(13px,1.3vw,19px); line-height:1.35; color:var(--ink); }
+.niveles p i { display:block; font-style:normal; font-size:.65em; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); font-weight:700; margin-bottom:.3vh; }
+.niveles p.ej { margin:1.2vh 1.2vw 0; padding:1vh .9vw; background:#E1F2FC; font-size:clamp(12px,1.15vw,17px); }
+.niveles footer { margin-top:auto; border-top:1px solid var(--line); padding:1vh 1.2vw; font-size:clamp(10px,.85vw,12px); letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
+.niveles .hot footer { color:#0079C8; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1vw; margin-top:1vh; }
+.cards.two { grid-template-columns:repeat(2,1fr); }
+.cards > div { border:1px solid var(--line); border-top:3px solid #00AAFF; background:#fff; padding:1.6vh 1.2vw; display:flex; flex-direction:column; }
+.cards small { font-size:clamp(10px,.85vw,13px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); font-weight:700; }
+.cards b { font-size:clamp(16px,1.7vw,25px); line-height:1.2; color:var(--ink); margin:.5vh 0 .7vh; }
+.cards span { font-size:clamp(12px,1.2vw,18px); line-height:1.35; color:var(--grey); }
+.cards em { margin-top:auto; padding-top:1vh; font-style:normal; font-size:clamp(12px,1.15vw,17px); color:var(--ink); }
+.cards em::before { content:'Solución · '; color:#0079C8; font-weight:700; }
+.cards.sol > div { gap:0; }
+.cards .q { border:1.5px solid #0079C8; background:#E1F2FC; }
+.cards .q small { color:#0079C8; }
+.cards.two b { font-size:clamp(18px,2vw,30px); }
+.cards.two span { font-size:clamp(14px,1.45vw,21px); }
+.palancas { display:grid; gap:.2vh; margin-top:.5vh; }
+.palancas > div { display:grid; grid-template-columns:1.3fr 1fr; gap:2vw; align-items:center; padding:.95vh 0; border-bottom:1px solid var(--line); }
+.palancas b { display:block; font-size:clamp(15px,1.6vw,23px); color:var(--ink); }
+.palancas span { display:block; font-size:clamp(11px,1.05vw,15px); color:var(--grey); }
+.palancas .pb { position:relative; height:3.4vh; background:#EEF2F5; }
+.palancas .pb i { position:absolute; inset:0 auto 0 0; background:#00AAFF; }
+.palancas .pb em { position:absolute; right:.6vw; top:50%; transform:translateY(-50%); font-style:normal; font-weight:700; color:var(--ink); font-size:clamp(13px,1.3vw,19px); }
+.palancas .pt { justify-self:start; background:var(--ink); color:#fff; padding:.5vh .9vw; font-weight:700; font-size:clamp(12px,1.2vw,17px); }
+.idioma { display:grid; grid-template-columns:1.7fr 1fr; gap:3vw; align-items:center; margin-top:1vh; }
+.idioma .chart { display:flex; align-items:flex-end; gap:1.2vw; height:42vh; border-bottom:2px solid var(--ink); position:relative; }
+.idioma .chart::after { content:''; position:absolute; left:0; right:0; bottom:calc(100% / 3.4); border-top:1px dashed var(--grey); }
+.idioma .lg { flex:1; display:flex; flex-direction:column; height:100%; }
+.idioma .bp { flex:1; display:flex; align-items:flex-end; gap:3px; }
+.idioma .bp i { flex:1; position:relative; }
+.idioma .bp i.o { background:#9AA7B4; } .idioma .bp i.c { background:#00AAFF; }
+.idioma .bp em { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-style:normal; font-size:clamp(9px,.8vw,12px); color:var(--ink); white-space:nowrap; padding-bottom:2px; }
+.idioma .lg > span { position:absolute; transform:translateY(100%); }
+.idioma .lg { position:relative; }
+.idioma .lg > span { bottom:-.6vh; left:0; right:0; text-align:center; font-size:clamp(11px,1vw,15px); color:var(--grey); padding-top:.6vh; }
+.idioma .lg.es > span { color:var(--ink); font-weight:700; }
+.idioma .ley { display:flex; gap:1.6vw; margin-top:4.4vh; font-size:clamp(11px,1vw,14px); color:var(--grey); }
+.idioma .ley span::before { content:''; display:inline-block; width:.9em; height:.9em; margin-right:.4em; vertical-align:-1px; }
+.idioma .ley .o::before { background:#9AA7B4; } .idioma .ley .c::before { background:#00AAFF; }
+.box { border:1px solid var(--line); border-left:4px solid #0079C8; background:#fff; padding:2vh 1.4vw; }
+.box small { display:block; font-size:clamp(10px,.85vw,13px); letter-spacing:.16em; text-transform:uppercase; color:#0079C8; font-weight:700; }
+.box b { display:block; font-size:clamp(19px,2.1vw,31px); line-height:1.2; color:var(--ink); margin:.6vh 0; }
+.box span { display:block; font-size:clamp(13px,1.35vw,20px); line-height:1.4; color:var(--grey); }
+.box.red { border-left-color:var(--rust); } .box.red small { color:var(--rust); }
+.reglas { display:grid; gap:1.4vh; margin-top:1vh; }
+.reglas > div { display:grid; grid-template-columns:5.5vw 1fr 30%; align-items:stretch; border:1px solid var(--line); background:#fff; }
+.reglas i { font-style:normal; background:var(--ink); color:#00AAFF; font-size:clamp(28px,3.4vw,52px); font-weight:700; display:grid; place-items:center; }
+.reglas > div > div { padding:2vh 1.6vw; }
+.reglas b { display:block; font-size:clamp(17px,1.9vw,28px); color:var(--ink); }
+.reglas span { display:block; font-size:clamp(13px,1.3vw,19px); color:var(--grey); margin-top:.5vh; }
+.reglas p { margin:1.2vh 1vw 1.2vh 0; background:#E1F2FC; padding:1.2vh 1vw; font-size:clamp(12px,1.2vw,17px); font-style:italic; color:var(--ink); line-height:1.35; }
+.reglas p small { display:block; font-style:normal; font-size:.75em; letter-spacing:.16em; text-transform:uppercase; color:#0079C8; font-weight:700; }
+.venn { display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center; }
+.venn svg { width:100%; max-height:60vh; }
+.vside { display:grid; gap:2vh; }
+.statement.gh { font-size:clamp(22px,2.7vw,40px); }
+.ghgrid { display:grid; grid-template-columns:30% 1fr; gap:2.4vw; align-items:center; margin-top:2.4vh; }
+.capas { background:var(--ink); color:#fff; padding:2vh 1.4vw 3vh; text-align:center; }
+.capas > small, .anillo > small { display:block; font-size:clamp(10px,.9vw,13px); letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin-bottom:1.6vh; }
+.anillo { margin:0 auto; width:min(19vw,34vh); aspect-ratio:1; border-radius:50%; border:2px dashed #00AAFF; background:#E1F2FC; color:#0079C8; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:1vh; }
+.anillo > small { margin-bottom:1.2vh; }
+.nucleo { width:52%; aspect-ratio:1; border-radius:50%; background:#00AAFF; color:var(--ink); display:grid; place-items:center; font-weight:700; font-size:clamp(15px,1.6vw,24px); }
+.tabla.gt td:nth-child(2) { color:#0079C8; }
+.tabla.gt td:nth-child(3) { font-weight:600; }
+@media (max-width:760px) { .arbol, .niveles, .cards, .cards.two, .idioma, .venn, .ghgrid, .palancas > div { grid-template-columns:1fr; } .arbol .aa, .arbol .an { display:none; } .reglas > div { grid-template-columns:3em 1fr; } .reglas p { grid-column:1 / 3; margin:0 1vw 1vh; } }
+
+.anat { margin-top:2vh; }
+.stack { display:flex; height:7vh; gap:2px; }
+.stack span { position:relative; color:#fff; font-size:clamp(10px,1.05vw,16px); font-weight:600; padding:.6vh .5vw; overflow:hidden; line-height:1.15; hyphens:auto; -webkit-hyphens:auto; }
+.stack span em { display:block; font-style:normal; font-weight:400; opacity:.85; font-size:.85em; }
+.stack .a1 { background:#3D5068; } .stack .a2 { background:#6E7B87; } .stack .a3 { background:#0079C8; } .stack .a4 { background:#00AAFF; } .stack .a5 { background:var(--rust); }
+.stack.out { margin-top:3vh; } .stack .b1 { background:#14967F; } .stack .b2 { background:#23D2B5; color:var(--ink); } .stack .b0 { background:transparent; } .stack .b2 { overflow:visible; } .stack .b2 em, .stack .b2 { color:var(--ink); }
+.stack-l { display:flex; justify-content:space-between; margin-top:.8vh; font-size:clamp(12px,1.15vw,17px); color:var(--grey); }
+.stack-l .q { color:var(--rust); font-weight:700; }
+.cards.four { grid-template-columns:repeat(4,1fr); }
+.cards.four b { font-size:clamp(15px,1.5vw,22px); }
+.cards.four span { font-size:clamp(12px,1.1vw,16px); }
+.inj { display:grid; grid-template-columns:1fr 1fr; gap:2.6vw; align-items:start; margin-top:1vh; }
+.mail { border:1px solid var(--line); background:#fff; padding:1.8vh 1.4vw; font-size:clamp(13px,1.3vw,19px); line-height:1.45; color:var(--ink); }
+.mail .mh { display:grid; gap:.3vh; font-size:.75em; color:var(--grey); border-bottom:1px solid var(--line); padding-bottom:1vh; margin-bottom:1.2vh; }
+.mail .hid { margin-top:1.6vh; border:1.5px dashed var(--rust); background:#FDF1EF; padding:1.2vh 1vw; color:var(--rust); }
+.mail .hid small { display:block; font-size:.7em; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-bottom:.4vh; }
+.pasos { list-style:none; display:grid; gap:1.1vh; }
+.pasos li { border-left:3px solid var(--line); padding:.8vh 1vw; font-size:clamp(13px,1.25vw,18px); color:var(--grey); line-height:1.35; }
+.pasos li b { display:block; color:var(--ink); font-size:1.08em; }
+.pasos li.bad { border-color:var(--rust); } .pasos li.bad b { color:var(--rust); }
+.pasos li.good { border-color:#0079C8; background:#E1F2FC; } .pasos li.good b { color:#0079C8; }
+@media (max-width:760px) { .cards.four, .inj { grid-template-columns:1fr; } }
+
+.stack .seg:not(.on) { background:#C9D3DD !important; color:transparent !important; }
+.stack .seg:not(.on) em { color:transparent !important; }
+.stack .seg { transition:background .5s, color .5s; opacity:1 !important; transform:none !important; }
+.anat .stack-l .q { visibility:hidden; }
+.anat:has(.a5.on) .stack-l .q { visibility:visible; }
+.stack .b2 { white-space:nowrap; }
+
+.cards.ico > div { display:grid; grid-template-columns:7.5vw 1fr; grid-template-rows:auto auto 1fr; column-gap:1.4vw; border-top:1px solid var(--line); padding:0 1.4vw 1.8vh 0; }
+.cards.ico > div > small { grid-column:2; padding-top:2vh; }
+.cards.ico > div > b, .cards.ico > div > span { grid-column:2; }
+.cards.ico .ic { grid-column:1; grid-row:1 / 4; background:var(--ink); display:grid; place-items:center; }
+.cards.ico .ic svg { width:62%; height:auto; }
+@media (max-width:760px) { .cards.ico > div { grid-template-columns:4em 1fr; } }
+.plantilla { display:grid; gap:2.2vh; margin-top:4vh; }
+.plantilla .row { display:grid; grid-template-columns:minmax(11em,18vw) 1fr auto; align-items:center; gap:1.6vw; }
+.plantilla .row > span { font-size:clamp(15px,1.5vw,22px); color:var(--ink); text-align:right; }
+.plantilla .dots { display:grid; grid-template-columns:repeat(16,1fr); gap:.5vw; }
+.plantilla .dots i { aspect-ratio:1; border:2px solid #C9D3DD; border-radius:3px; background:transparent; }
+.plantilla .dots i.on { background:#0079C8; border-color:#0079C8; }
+.plantilla .row.hot .dots i.on { background:var(--rust,#C0392B); border-color:var(--rust,#C0392B); }
+.plantilla .row > b { font-size:clamp(16px,1.7vw,26px); color:var(--ink); min-width:4.5em; }
+@media (max-width:760px) { .plantilla .row { grid-template-columns:1fr; } .plantilla .row > span { text-align:left; } }
+.tabla.mini { font-size:clamp(11px,1.15vw,17px); }
+.tabla.mini td { padding:.75vh .8vw; }
+.tabla.mini td:first-child { white-space:normal; }
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div class="foot"><img class="logo b" src="img/engie-logo.png" alt="ENGIE"><img class="logo w" src="img/engie-logo-white.png" alt="ENGIE"> Legal y Ética · Taller de IA</div>
+<div id="pag"></div>
+<div class="rail" id="rail"><span>1 · Qué tenemos y cuándo usarlo</span><span>2 · Comprobar antes de fiarse</span><span>3 · Vuestros casos</span></div>
+
+<!-- ============================ APERTURA ============================ -->
+
+<section class="slide cover" data-chapter="Portada"><div class="inner">
+  <div class="kicker">Taller de IA · Legal y Ética</div>
+  <div class="gigante">De leerlo todo<br><strong><span class="crt-accent" data-text="a decidir lo importante.">a decidir lo importante.</span></strong></div>
+  <div class="presenter">Javier Fuentes Ibáñez</div>
+</div>
+<img class="brand" src="img/engie-logo.png" alt="ENGIE">
+</section>
+
+<section class="slide negro" data-title="Para qué"><div class="inner">
+  <div class="statement">Ya usáis IA cada día.<br><strong>La pregunta es <span class="crt-accent" data-text="para qué." style="font-weight:700">para qué.</span></strong></div>
+</div></section>
+
+<section class="slide steps shift-practice no-answer" data-title="Manos arriba"><div class="inner">
+  <div class="practice-top"><div class="kicker">Manos arriba</div></div>
+  <div class="statement">¿Quién ha…?</div>
+  <div class="practice-flow"><span class="step">Resumido un contrato con Copilot</span><span class="step">Buscado jurisprudencia con Allegra</span><span class="step">Guardado un prompt para reutilizarlo</span></div>
+  <div class="practice-reveal step"><b>Y ahora la difícil</b><p>¿Quién sabe cuántas veces acierta la IA cuando revisa un contrato?</p></div>
+</div></section>
+
+<section class="slide" data-chapter="Hoy" data-title="Hoy"><div class="inner">
+  <div class="kicker">Hoy · tres bloques</div>
+  <ul class="lista agenda">
+    <li><span class="n">01</span>Qué tenemos y cuándo usarlo<small>Actividad 1 · Revisar un contrato con vuestra checklist</small></li>
+    <li><span class="n">02</span>Comprobar antes de fiarse<small>Actividad 2 · Vuestro agente revisor</small></li>
+    <li><span class="n">03</span>Vuestros casos<small>Actividad 3 · La ficha de solución</small></li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-title="Dos maneras"><div class="inner">
+  <div class="kicker">Dos maneras de usar la IA</div>
+  <div class="dos">
+    <div class="step"><div class="big-n">Eficiencia</div><div class="big-l">Hacer lo mismo <strong>con menos esfuerzo.</strong></div></div>
+    <div class="step"><div class="big-n" style="color:#1FB89E">Valor</div><div class="big-l">Hacer lo que hoy <strong>no se puede hacer.</strong></div></div>
+  </div>
+  <div class="sub step">Hoy trabajamos las dos. <strong>En ese orden.</strong></div>
+</div></section>
+
+<!-- ============================ BLOQUE 1 ============================ -->
+
+<section class="slide chapter" data-act="1" data-chapter="1 · Qué tenemos y cuándo usarlo"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="1">1</span></div><div class="inner">
+  <div class="gigante">Qué tenemos<br><strong><span class="crt-accent" data-text="y cuándo usarlo.">y cuándo usarlo.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 1"><img class="art" src="img/art-chair.png" alt="Una silla de oficina con una chaqueta en el respaldo" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Saber qué herramienta usar para cada consulta.<br><strong>Y cuándo, ninguna.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Mapa de herramientas" data-title="Mapa de herramientas"><div class="inner">
+  <div class="kicker">Lo que ya tenéis</div>
+  <table class="tabla">
+    <tr><th>Herramienta</th><th>Para qué</th><th>Con qué fuentes</th><th>Quién construye</th></tr>
+    <tr class="step"><td>Copilot M365</td><td>Redactar, resumir, traducir, sacar acuerdos de un acta</td><td>Lo que tú puedes ver</td><td>Nada que construir: se usa</td></tr>
+    <tr class="step"><td>Allegra</td><td>Jurisprudencia, legislación y doctrina</td><td>Las bases jurídicas de Aranzadi</td><td>Nada que construir: se usa</td></tr>
+    <tr class="step"><td>Harvey</td><td>IA jurídica especializada</td><td>Lo que subís</td><td>En piloto</td></tr>
+    <tr class="step"><td>AI Studio</td><td>El portal de IA de ENGIE, con tienda de agentes</td><td>Lo que subes, hasta C3</td><td>El grupo publica agentes</td></tr>
+    <tr class="step"><td>Agent Builder</td><td>Un agente con vuestras guías y checklists</td><td>SharePoint, OneDrive, pocas fuentes</td><td>Cualquiera de vosotros</td></tr>
+    <tr class="step"><td>Power Automate</td><td>Lo que es siempre igual: plantillas, avisos, cruces</td><td>Excel, SharePoint, correo</td><td>Usuario avanzado o IT</td></tr>
+    <tr class="step"><td>Copilot Studio</td><td>Agentes con varias fuentes y acciones</td><td>SharePoint, sistemas, APIs</td><td>Perfil avanzado o IT</td></tr>
+  </table>
+</div></section>
+
+<section class="slide negro" data-title="La etiqueta"><div class="inner">
+  <div class="statement">Antes de pegar un contrato,<br><strong>mira su <span class="crt-accent" data-text="etiqueta." style="font-weight:700">etiqueta.</span></strong></div>
+  <div class="sub">Cada nivel de confidencialidad tiene sus herramientas.</div>
+</div></section>
+
+<section class="slide steps" data-title="La escalera"><div class="inner">
+  <div class="kicker">Cinco escalones</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>Pregunta suelta<small>Cada vez empiezas de cero</small></li>
+    <li class="step"><span class="n">02</span>Instrucción guardada<small>Tu mejor encargo, listo para reutilizar</small></li>
+    <li class="step"><span class="n">03</span>Agente con conocimiento<small>Vuestras reglas de oro y checklists, siempre cargadas</small></li>
+    <li class="step"><span class="n">04</span>Agente que trabaja solo<small>“Cada contrato que entre en esta carpeta, revísalo”</small></li>
+    <li class="step"><span class="n">05</span>Proceso rediseñado<small>La IA hace la primera lectura. El abogado, las excepciones</small></li>
+  </ul>
+  <div class="sub step">Hoy subimos <strong>del 1 al 3.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Instrucciones o agente" data-title="Instrucciones o agente"><div class="inner">
+  <div class="kicker">¿Cómo queréis que os trate Copilot?</div>
+  <div class="dos">
+    <div class="box step"><small>Instrucciones personales</small><b>Cómo te trata a ti, siempre</b><span>Tu rol, tu tono, tu formato. Se configuran una vez en Copilot y valen para cualquier consulta.</span></div>
+    <div class="box step"><small>Agente</small><b>Cómo hace una tarea, para todo el equipo</b><span>Los criterios, la checklist y la tabla de salida. Lo usa cualquiera y responde igual.</span></div>
+  </div>
+  <div class="sub step">Lo personal, en tus instrucciones. <strong>Lo del equipo, en un agente.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Tus instrucciones"><div class="inner">
+  <div class="kicker">Unas instrucciones personales para Legal</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">QUIÉN SOY</span>Abogado de ENGIE España. Trabajo con contratos de energía y servicios</li>
+    <li class="step"><span class="n">CÓMO</span>En español, directo, la conclusión primero y en tabla si comparas</li>
+    <li class="step"><span class="n">FUENTE</span>Cada afirmación, con su artículo o la cita literal del documento</li>
+    <li class="step"><span class="n">SI NO LO SABES</span>Dilo. Nunca inventes una sentencia, una norma ni una cláusula</li>
+    <li class="step"><span class="n">LÍMITE</span>No das el visto bueno. Señalas riesgos para que decida yo</li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-chapter="Cómo se alimenta un agente" data-title="Cómo se alimenta un agente"><div class="inner">
+  <div class="kicker">¿Cómo se alimenta un agente?</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">INSTRUCCIONES</span>Qué hace, cómo lo hace y qué no hace nunca</li>
+    <li class="step"><span class="n">CONOCIMIENTO</span>La checklist y las reglas de oro de ese tipo de contrato. Pocas y al día</li>
+    <li class="step"><span class="n">EJEMPLO</span>Una revisión buena, hecha por vosotros</li>
+    <li class="step"><span class="n">SALIDA</span>La tabla que queréis recibir, siempre igual</li>
+    <li class="step"><span class="n">DUEÑO</span>Quien actualiza la checklist cuando cambia la política</li>
+  </ul>
+  <div class="sub step">Un agente es tan bueno <strong>como la checklist que le dais.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Uno o varios agentes"><div class="inner">
+  <div class="kicker">¿Un agente para todos los contratos, o uno por tipo?</div>
+  <div class="dos">
+    <div class="box red step"><small>Uno para todo</small><b>Todas las checklists juntas</b><span>Mezcla criterios de PPA con los de EPC. Más texto que leer y peores respuestas.</span></div>
+    <div class="box step"><small>Uno por familia</small><b>PPA, LTSA, EPC, BESS, asset-light</b><span>Cada uno con su checklist. Todos con la misma tabla de salida.</span></div>
+  </div>
+  <div class="sub step">Empezad por uno. <strong>Copiadlo para el siguiente tipo.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Context rot"><div class="inner">
+  <div class="kicker">Más texto no es mejor respuesta</div>
+  <div class="trio">
+    <div class="bad step"><small>Con 32.000 tokens · unas 50 páginas</small><b>10 de 12</b><span>modelos caen por debajo de la mitad de su nota con textos cortos<i style="margin-top:.6vh">NoLiMa, 2025</i></span></div>
+    <div class="bad step"><small>GPT-4o, misma prueba</small><b>99 % → 70 %</b><span>solo por alargar el texto<i style="margin-top:.6vh">NoLiMa, 2025</i></span></div>
+    <div class="step"><small>En la práctica</small><b>Lo justo</b><span>El contrato y su checklist. No “toda la carpeta de Legal”</span></div>
+  </div>
+  <div class="sub step">La precisión cae al crecer el texto, <strong>mucho antes de llenar la ventana.</strong></div>
+  <div class="src">También: RULER (NVIDIA, 2024), Chroma “Context Rot” (2025, 18 modelos). Los modelos de 2026 aguantan más, pero el patrón sigue.</div>
+</div></section>
+
+<section class="slide steps" data-title="Cuatro preguntas"><div class="inner">
+  <div class="kicker">Cuatro preguntas para elegir herramienta</div>
+  <div class="arbol">
+    <div class="aq step"><i>1</i>¿Necesitas jurisprudencia o normativa citada?</div><div class="aa step">Sí</div><div class="ar step"><small>Herramienta</small><b>Allegra</b><span>Busca en fuentes jurídicas reales. Copilot puede inventar la cita</span></div>
+    <div class="an">no</div>
+    <div class="aq step"><i>2</i>¿Es una consulta tuya, de una vez?</div><div class="aa step">Sí</div><div class="ar step"><small>Herramienta</small><b>Copilot</b><span>Con tus instrucciones personales. Nada que construir</span></div>
+    <div class="an">no</div>
+    <div class="aq step"><i>3</i>¿Siempre la misma plantilla, con otros datos?</div><div class="aa step">Sí</div><div class="ar step"><small>Herramienta</small><b>Power Automate</b><span>No necesita razonar. Necesita rellenarse</span></div>
+    <div class="an">no</div>
+    <div class="aq step"><i>4</i>¿Los mismos criterios, muchas veces?</div><div class="aa step">↓</div><div class="ar hot step"><small>Herramienta</small><b>Agent Builder · Copilot Studio</b><span>Vuestra checklist como conocimiento. Studio si tiene que escribir en un sistema</span></div>
+  </div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · jurisprudencia"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 1 de 4</div></div>
+  <div class="statement quiz">Saber qué ha dicho el Supremo sobre moderar penalidades en contratos de obra.</div>
+  <div class="practice-flow four"><span>Copilot</span><span data-answer>Allegra</span><span>Agent Builder</span><span>Power Automate</span></div>
+  <div class="practice-reveal step"><b>Allegra</b><p>La sentencia tiene que existir. Después, leedla vosotros.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · EPC"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 2 de 4</div></div>
+  <div class="statement quiz">Revisar cada EPC que entra contra las reglas de oro de EPC.</div>
+  <div class="practice-flow four"><span>Copilot</span><span>Allegra</span><span data-answer>Agent Builder</span><span>Power Automate</span></div>
+  <div class="practice-reveal step"><b>Un agente con las reglas de oro</b><p>Los mismos criterios muchas veces, con la misma tabla de salida. El abogado decide qué se negocia.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · actas"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 3 de 4</div></div>
+  <div class="statement quiz">Las actas y certificaciones de aprobación de cuentas de 150 sociedades.</div>
+  <div class="practice-flow four"><span>Copilot</span><span>Agent Builder</span><span data-answer>Power Automate</span><span>Copilot Studio</span></div>
+  <div class="practice-reveal step"><b>Un flujo con una plantilla</b><p>Los datos de cada sociedad en un Excel. El modelo, como mucho, para leer lo que no está en el Excel.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · regalos"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 4 de 4</div></div>
+  <div class="statement quiz">Cruzar los gastos de SAP con las declaraciones de regalos e invitaciones.</div>
+  <div class="practice-flow four"><span>Copilot</span><span data-answer>Excel y reglas</span><span>Agent Builder</span><span>Copilot Studio</span></div>
+  <div class="practice-reveal step"><b>Un cruce con reglas, y el modelo solo en las excepciones</b><p>Lo que no cuadra, el modelo lo explica. Una persona decide.</p></div>
+</div></section>
+
+<section class="slide negro steps" data-title="Tokens solo en lo necesario"><div class="inner">
+  <div class="statement">Gasta IA solo en lo necesario.<br><strong>Lo predecible, al software de siempre.</strong></div>
+  <div class="sub step">Una plantilla no necesita pensar. <strong>Una cláusula ambigua, sí.</strong></div>
+  <div class="src">Alex Komoroske, noviembre de 2026</div>
+</div></section>
+
+<section class="slide negro steps" data-title="Citas inventadas"><div class="inner">
+  <div class="kicker">Mientras tanto, en los tribunales</div>
+  <div class="statement">Más de 1.300 escritos con citas inventadas por IA.<br><strong>En España, también.</strong></div>
+  <div class="sub step">TSJ de Canarias: 48 sentencias que no existían. TSJ de Galicia: 1.800 € de multa por 24 citas falsas. <strong>La responsabilidad es del abogado que firma.</strong></div>
+  <div class="src">Damien Charlotin, base de datos AI Hallucination Cases, abril de 2026 (vía NPR) · TSJ de Canarias y TSJ de Galicia, 2026</div>
+</div></section>
+
+<section class="slide steps" data-title="También las jurídicas"><div class="inner">
+  <div class="kicker">¿Y las herramientas jurídicas especializadas?</div>
+  <div class="trio">
+    <div class="bad step"><small>Chatbots generales</small><b>58–82 %</b><span>de respuestas inventadas en consultas jurídicas</span></div>
+    <div class="step"><small>Herramientas jurídicas con fuentes</small><b>17–33 %</b><span>Mucho mejor. Pero una de cada seis, o más, sigue mal</span></div>
+    <div class="good step"><small>Lo que funciona</small><b>Cita y comprobación</b><span>Cada conclusión, con su fuente. Y alguien que la abre</span></div>
+  </div>
+  <div class="src">Stanford RegLab y HAI: Dahl et al., 2024; Magesh et al., 2025 (Lexis+ AI, Westlaw AI y Ask Practical Law AI)</div>
+</div></section>
+
+<section class="slide steps" data-title="Cinco errores"><div class="inner">
+  <div class="kicker">Cinco errores al revisar con IA</div>
+  <div class="cards">
+    <div class="step"><small>Error 1</small><b>Pedir jurisprudencia a Copilot</b><span>Inventa sentencias con número, fecha y ponente.</span></div>
+    <div class="step"><small>Error 2</small><b>“Revisa este contrato”</b><span>Sin criterio, revisa contra lo que cree. Dadle vuestra checklist.</span></div>
+    <div class="step"><small>Error 3</small><b>Fiarse de “no hay nada”</b><span>Que no lo encuentre no significa que no esté. Pedid “no encontrado” por escrito.</span></div>
+    <div class="step"><small>Error 4</small><b>Olvidar quién es ENGIE</b><span>Una checklist pensada para ENGIE proveedor no sirve si ENGIE es el cliente.</span></div>
+    <div class="step"><small>Error 5</small><b>Pegarlo en una IA personal</b><span>Fuera del entorno de ENGIE, el contrato deja de estar bajo vuestro control.</span></div>
+    <div class="q step"><small>La pregunta que los evita</small><b>¿Dónde está la cita literal?</b><span>Si no la puede señalar, no está.</span></div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-chapter="El encargo" data-title="El encargo"><div class="inner">
+  <div class="kicker">Un buen encargo de revisión, en cinco piezas</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">ROL</span>Eres un abogado de ENGIE que revisa contratos para el equipo</li>
+    <li class="step"><span class="n">DOCUMENTOS</span>El contrato y la checklist, adjuntos. Nada más</li>
+    <li class="step"><span class="n">TAREA</span>Cada criterio de la checklist, uno por uno, sin saltarte ninguno</li>
+    <li class="step"><span class="n">SALIDA</span>Criterio · artículo · cita literal · cumple, no cumple, dudoso o no encontrado · qué decide el abogado</li>
+    <li class="step"><span class="n">REGLAS</span>Sin cita literal, no hay conclusión. No inventes artículos</li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-title="Calentamiento"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Calentamiento</div>
+    <div class="statement">Pegad el contrato del ejercicio en Copilot y escribid solo: <strong>“Revisa este contrato.”</strong></div>
+    <div class="boxes">
+      <div><b>Mirad</b>Qué revisa y con qué criterio</div>
+      <div><b>Contad</b>Cuántas cláusulas cita de verdad</div>
+      <div class="new"><b>Guardadlo</b>Lo compararemos con lo siguiente</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="5"></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 1 · Revisar un contrato" data-title="Actividad 1 · Revisar un contrato"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 1</div>
+    <div class="statement">El mismo contrato, ahora <strong>con vuestra checklist y el encargo completo.</strong></div>
+    <div class="boxes">
+      <div><b>Legal</b>Checklist de contratos asset-light</div>
+      <div><b>Ética y Cumplimiento</b>Cláusulas de ética y de protección de datos</div>
+      <div><b>El encargo</b>El de la hoja: rol, documentos, tarea, salida y reglas</div>
+      <div class="new"><b>Puntuad</b>Comparad su tabla con la clave. Aciertos, fallos e inventos</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="30"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 1"><div class="inner">
+  <div class="act-tag">Actividad 1 · en voz alta</div>
+  <div class="statement">¿Cuántas desviaciones encontró? <strong>¿Y cuántas eran de verdad?</strong></div>
+  <div class="sub">Y una que el modelo vio <strong>y vosotros no.</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 1"><div class="inner">
+  <div class="statement">La IA no firma.<br><strong>Firma el <span class="crt-accent" data-text="abogado." style="font-weight:700">abogado.</span></strong></div>
+</div></section>
+
+<!-- ============================ BLOQUE 2 ============================ -->
+
+<section class="slide chapter" data-act="2" data-chapter="2 · Comprobar antes de fiarse"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="2">2</span></div><div class="inner">
+  <div class="gigante">Comprobar<br><strong><span class="crt-accent" data-text="antes de fiarse.">antes de fiarse.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 2"><img class="art" src="img/art-stamp.png" alt="Una mano que sujeta un sello" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Saber cuánto os podéis fiar de un revisor.<br><strong>Antes de usarlo, no después.</strong></div>
+</div></section>
+
+<section class="slide negro steps" data-title="Tragaperras"><div class="inner">
+  <div class="statement">Pasad el mismo contrato dos veces.<br><strong>No saldrá la misma tabla.</strong></div>
+  <div class="sub step">Para saber si un prompt es mejor que otro no basta una prueba. Para detectar una mejora del 1 % hacen falta <strong>52 ejecuciones emparejadas.</strong></div>
+  <div class="src">Thomas Dullien (OpenAI), BlueHat Asia 2026</div>
+</div></section>
+
+<section class="slide steps" data-title="La trampa de la perspectiva"><div class="inner">
+  <div class="kicker">La trampa de la perspectiva</div>
+  <div class="statement">La checklist asset-light está escrita para <strong>ENGIE proveedor.</strong></div>
+  <div class="sub step">Si ENGIE es el cliente, “limitar la responsabilidad” juega en contra. <strong>¿Se da cuenta el modelo? Comprobadlo.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Comprobar sin releerlo todo" data-title="Comprobar sin releerlo todo"><div class="inner">
+  <div class="kicker">Comprobar sin releerlo todo</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">CITA LITERAL</span>Cada conclusión, con el texto exacto del contrato. Se comprueba en segundos</li>
+    <li class="step"><span class="n">NO ENCONTRADO</span>Mejor que una suposición. Y se revisa a mano</li>
+    <li class="step"><span class="n">TRAMPAS</span>Un contrato con desviaciones puestas a propósito. ¿Las encuentra todas?</li>
+    <li class="step"><span class="n">CASOS DE PRUEBA</span>20 o 30 contratos ya revisados por vosotros. Se pasan en cada cambio</li>
+    <li class="step"><span class="n">SEGUNDA LECTURA</span>Otro modelo, u otro encargo, busca lo que falta</li>
+    <li class="step"><span class="n">MUESTRA</span>Cada mes, unos pocos a fondo</li>
+  </ul>
+  <div class="sub step">El abogado no relee las 80 páginas. <strong>Comprueba las citas y lo dudoso.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Lo que decide el abogado"><div class="inner">
+  <div class="kicker">Qué hace la IA y qué decide el abogado</div>
+  <div class="dos">
+    <div class="box step"><small>La IA</small><b>Encuentra, compara y cita</b><span>Dónde está la cláusula, qué dice y en qué se separa del criterio.</span></div>
+    <div class="box red step"><small>El abogado</small><b>Interpreta y decide</b><span>Si la desviación se acepta, cómo se negocia y qué riesgo asume ENGIE.</span></div>
+  </div>
+  <div class="sub step">“150 % del valor total” en un contrato de cinco años <strong>es el 750 % del valor anual.</strong> ¿Lo vio vuestro modelo?</div>
+</div></section>
+
+<section class="slide steps" data-title="Dónde se puede usar"><div class="inner">
+  <div class="kicker">Dónde puede ir un contrato</div>
+  <div class="trio">
+    <div class="good step"><small>Copilot de ENGIE</small><b>Dentro</b><span>En el entorno de ENGIE, con tus permisos</span></div>
+    <div class="step"><small>AI Studio</small><b>Hasta C3</b><span>Mira la etiqueta antes de subirlo</span></div>
+    <div class="bad step"><small>IA personal</small><b>Nunca</b><span>Ni un contrato, ni un dato personal, ni “solo un trozo”</span></div>
+  </div>
+  <div class="sub step">Y lo restringido, como las grabaciones de comités, <strong>tampoco va a la IA.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Dos de tres"><div class="inner">
+  <div class="kicker">La regla de dos de tres</div>
+  <div class="venn">
+    <svg viewBox="0 0 520 470" role="img" aria-label="Tres círculos: lee contenido de fuera, accede a datos sensibles, actúa. En el centro, las tres a la vez.">
+      <circle cx="180" cy="165" r="140" fill="#00AAFF" fill-opacity=".16" stroke="#00AAFF" stroke-width="1.5"/>
+      <circle cx="340" cy="165" r="140" fill="#6E7B87" fill-opacity=".16" stroke="#6E7B87" stroke-width="1.5"/>
+      <circle cx="260" cy="305" r="140" fill="#23D2B5" fill-opacity=".18" stroke="#14967F" stroke-width="1.5"/>
+      <g font-family="inherit" text-anchor="middle" fill="#0B2341">
+        <text x="128" y="95" font-size="40" font-weight="700">A</text><text x="128" y="125" font-size="19" font-weight="600">Lee de fuera</text><text x="122" y="150" font-size="13" fill="#6E7B87">el contrato de la otra</text><text x="122" y="167" font-size="13" fill="#6E7B87">parte, correos, webs</text>
+        <text x="392" y="95" font-size="40" font-weight="700">B</text><text x="392" y="125" font-size="19" font-weight="600">Datos sensibles</text><text x="398" y="150" font-size="13" fill="#6E7B87">contratos, datos</text><text x="398" y="167" font-size="13" fill="#6E7B87">personales, denuncias</text>
+        <text x="260" y="365" font-size="40" font-weight="700">C</text><text x="260" y="395" font-size="19" font-weight="600">Actúa</text><text x="260" y="420" font-size="14" fill="#6E7B87">escribe, envía, aprueba</text>
+      </g>
+      <rect x="205" y="208" width="110" height="46" rx="3" fill="#C0392B"/><text x="260" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Las tres</text><text x="260" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">a la vez</text>
+    </svg>
+    <div class="vside">
+      <div class="box step"><small>La regla</small><b>Como máximo dos de tres</b><span>Un contrato de fuera puede llevar instrucciones escondidas para la IA.</span></div>
+      <div class="box red step"><small>Si necesitáis las tres</small><b>Una persona en medio</b><span>Nada sale ni se aprueba sin que alguien lo confirme.</span></div>
+      <div class="src">Propuesta del equipo de seguridad de IA de Meta · octubre de 2025</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-title="Lo que no conviene delegar"><img class="art" src="img/art-ladder.png" alt="Una escalera con los peldaños de abajo rotos" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner">
+  <div class="kicker">Lo que no conviene delegar</div>
+  <div class="statement">El criterio no se enseña.<br>Se <strong>fabrica</strong> revisando contratos.</div>
+  <div class="sub step">Si la IA hace siempre la primera lectura, ¿cómo aprende quien empieza?<br><strong>Decidid qué sigue haciendo una persona, a propósito.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 2 · Vuestro agente" data-title="Actividad 2 · Vuestro agente"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 2</div>
+    <div class="statement">Convertid el encargo <strong>en un agente de Agent Builder.</strong></div>
+    <div class="boxes">
+      <div><b>Instrucciones</b>El encargo de la actividad 1, mejorado con lo que falló</div>
+      <div><b>Conocimiento</b>Vuestra checklist. Solo esa</div>
+      <div><b>Prueba</b>Pasadle el contrato dos veces. ¿Encuentra las trampas? ¿Sale igual?</div>
+      <div class="new"><b>Si sobra tiempo</b>La checklist del otro equipo, o un contrato vuestro</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="30"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 2"><div class="inner">
+  <div class="act-tag">Actividad 2 · en voz alta</div>
+  <div class="statement">¿Cuántas trampas encontró vuestro agente? <strong>¿Y cuántas se inventó?</strong></div>
+  <div class="sub">Lo que cambiasteis en las instrucciones <strong>para que acertara más.</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 2"><div class="inner">
+  <div class="statement">Si no sabéis cuánto acierta,<br><strong>no es un revisor. Es una <span class="crt-accent" data-text="opinión." style="font-weight:700">opinión.</span></strong></div>
+</div></section>
+
+<!-- ============================ BLOQUE 3 ============================ -->
+
+<section class="slide chapter" data-act="3" data-chapter="3 · Vuestros casos"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="3">3</span></div><div class="inner">
+  <div class="gigante">Vuestros<br><strong><span class="crt-accent" data-text="casos.">casos.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 3"><img class="art" src="img/art-crate.png" alt="Una máquina nueva todavía medio dentro de su caja" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Elegir el caso que más vale<br><strong>por lo que cuesta.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Lo que nos habéis contado" data-title="Lo que nos habéis contado"><div class="inner">
+  <div class="kicker">Lo que nos habéis contado</div>
+  <table class="tabla mini">
+    <tr><th>Caso</th><th>Quién</th><th>Herramienta probable</th></tr>
+    <tr class="step"><td>Asistente jurídico con guías y reglas de oro</td><td>Legal</td><td>Agent Builder</td></tr>
+    <tr class="step"><td>Revisión por tipo de contrato: PPA, LTSA, EPC, BESS</td><td>Legal</td><td>Un agente por familia</td></tr>
+    <tr class="step"><td>Obligaciones y plazos de los contratos firmados</td><td>Legal</td><td>Modelo que extrae, lista con avisos</td></tr>
+    <tr class="step"><td>Preanálisis de due diligence</td><td>Legal</td><td>Agente con la checklist de DD</td></tr>
+    <tr class="step"><td>Actas de aprobación de cuentas de 150 sociedades</td><td>Corporativo</td><td>Power Automate y una plantilla</td></tr>
+    <tr class="step"><td>Due diligence de terceros, unas 300 al año</td><td>Ética y Cumplimiento</td><td>Agente que redacta desde el dossier</td></tr>
+    <tr class="step"><td>Regalos e invitaciones: SAP frente a declaraciones</td><td>Ética y Cumplimiento</td><td>Excel y reglas, modelo en excepciones</td></tr>
+    <tr class="step"><td>Cláusulas de ética y de protección de datos</td><td>Ética y Cumplimiento</td><td>El agente de hoy</td></tr>
+    <tr class="step"><td>Reporting trimestral y materiales de formación</td><td>Ética y Cumplimiento</td><td>Con el desarrollo de IT · Copilot</td></tr>
+  </table>
+</div></section>
+
+<section data-chapter="Más barato, mejor, distinto" class="slide steps" data-title="Tres tipos"><div class="inner">
+  <div class="kicker">Tres tipos de caso</div>
+  <div class="trio">
+    <div class="step"><small>Nivel 1</small><b>Más barato</b><span>La misma revisión, en menos horas.</span></div>
+    <div class="step"><small>Nivel 2</small><b>Mejor</b><span>Todos los criterios, siempre, con su cita.</span></div>
+    <div class="step good"><small>Nivel 3</small><b>Distinto</b><span>Lo que hoy no se hace: revisar todos los contratos vivos.</span></div>
+  </div>
+  <div class="sub step">Casi todo lo que se hace hoy está en el 1. <strong>Y cada tipo se mide distinto.</strong></div>
+</div></section>
+
+<section class="slide negro steps" data-chapter="Gestión por excepción" data-title="Gestión por excepción"><div class="inner">
+  <div class="kicker">Gestión por excepción</div>
+  <div class="statement">El abogado no revisa los 30 criterios.<br><strong>Revisa los <span class="crt-accent" data-text="4 raros." style="font-weight:700">4 raros.</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Tres procesos" data-title="Tres procesos"><div class="inner">
+  <div class="kicker">Tres procesos que conocéis</div>
+  <div class="trio cases">
+    <div class="step"><small>Corporativo</small><b>Actas de cuentas</b>
+      <span><i>Hoy</i>150 actas y certificaciones, copiando datos a mano.</span>
+      <span><i>Parche</i>Una plantilla mejor.</span>
+      <span><i>Rediseño</i>Un flujo las rellena desde un Excel. La persona revisa las que cambian: auditor nuevo, pérdidas.</span></div>
+    <div class="step"><small>Ética y Cumplimiento</small><b>Due diligence de terceros</b>
+      <span><i>Hoy</i>Un informe por tercero, buscando en el dossier.</span>
+      <span><i>Parche</i>Una plantilla de informe.</span>
+      <span><i>Rediseño</i>El agente redacta el informe desde el dossier, con cada dato citado. La persona decide el riesgo.</span></div>
+    <div class="step"><small>Ética y Cumplimiento</small><b>Regalos e invitaciones</b>
+      <span><i>Hoy</i>Una muestra de gastos, revisada a mano.</span>
+      <span><i>Parche</i>Un filtro en Excel.</span>
+      <span><i>Rediseño</i>Se cruzan todos los gastos con las declaraciones. El modelo explica lo que no cuadra.</span></div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-chapter="Ideas de valor nuevo" data-title="Ideas de valor nuevo"><div class="inner">
+  <div class="kicker">Cinco ideas de valor nuevo</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>Todos los contratos vivos, revisados<small>Cuando cambia una política, saber qué contratos la incumplen</small></li>
+    <li class="step"><span class="n">02</span>Un calendario de obligaciones<small>Plazos, avisos y renovaciones, sacados de cada contrato firmado</small></li>
+    <li class="step"><span class="n">03</span>Un asistente para el negocio<small>Las dudas de primer nivel, respondidas con vuestras guías. Lo raro, a vosotros</small></li>
+    <li class="step"><span class="n">04</span>Formación a medida<small>Casos prácticos de ética escritos para cada área</small></li>
+    <li class="step"><span class="n">05</span>Due diligence continua<small>No una vez: un aviso cuando cambia algo de un tercero</small></li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-title="Cómo se mide el beneficio"><div class="inner">
+  <div class="kicker">Cómo se mide el beneficio</div>
+  <div class="trio">
+    <div class="step"><small>Más barato</small><b>Horas</b><span>Horas por revisión × revisiones al año, menos lo que cuesta revisar a la IA</span></div>
+    <div class="step"><small>Mejor</small><b>Calidad</b><span>Criterios revisados, desviaciones que antes se escapaban</span></div>
+    <div class="good step"><small>Distinto</small><b>Lo que permite</b><span>Qué se puede revisar o decidir que hoy no se hace</span></div>
+  </div>
+  <div class="sub step">Lo primero es fácil de medir. <strong>Lo último suele valer más.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Un ejemplo calculado"><div class="inner">
+  <div class="kicker">Un ejemplo calculado · due diligence de terceros</div>
+  <div class="trio">
+    <div class="step"><small>Hoy</small><b>900 h al año</b><span>300 informes × 3 horas</span></div>
+    <div class="step"><small>Rediseñado</small><b>225 h + &lt; 300 €</b><span>El agente redacta. La persona revisa cada informe en 45 minutos</span></div>
+    <div class="good step"><small>Ahorro</small><b>650 h al año</b><span>675 h liberadas menos 25 de mantenimiento</span></div>
+  </div>
+  <div class="sub step">La pregunta de verdad: <strong>¿en qué se usan esas 650 horas?</strong></div>
+  <div class="src">Cifras ilustrativas · ponedle vuestros números</div>
+</div></section>
+
+<section class="slide steps" data-title="Lo que cuesta"><div class="inner">
+  <div class="kicker">Lo que cuesta un caso</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">CONSTRUIR</span>Escribir el encargo, preparar la checklist y probarlo</li>
+    <li class="step"><span class="n">CONEXIONES</span>Lo que hace falta de IT: carpetas, permisos, sistemas</li>
+    <li class="step"><span class="n">MANTENER</span>Checklists al día, casos de prueba en cada cambio, un dueño</li>
+    <li class="step"><span class="n">RIESGO</span>Qué pasa si se le escapa una cláusula, y quién lo ve</li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-chapter="Cómo elegir" data-title="Cómo elegir"><div class="inner">
+  <div class="kicker">Cómo elegir</div>
+  <div class="statement">Una idea brillante <strong>sin dueño</strong> vale exactamente cero.</div>
+  <div class="mult">
+    <div><b>Valor</b><span>¿Ahorra o crea algo que importe?</span></div><i>×</i>
+    <div><b>Frecuencia</b><span>¿Cuántas veces pasa?</span></div><i>×</i>
+    <div><b>Facilidad</b><span>¿Se puede probar en un mes?</span></div><i>×</i>
+    <div><b>Dueño</b><span>¿Hay alguien con nombre?</span></div>
+  </div>
+  <div class="sub step">Puntuad de 0 a 5. Multiplicad. <strong>5 × 5 × 5 × 0 = <span class="crt-accent crt-rust" data-text="0">0</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="La matriz" data-title="La matriz"><div class="inner">
+  <div class="kicker">Beneficio frente a coste</div>
+  <div class="matriz">
+    <div class="ax-y">Beneficio →</div>
+    <div class="q q-ya step"><b>Ya</b><span class="chip ef">Actas de cuentas</span><span class="chip mj">Cláusulas de ética y datos</span></div>
+    <div class="q q-pr step"><b>Proyecto</b><span class="chip mj">Due diligence de terceros</span><span class="chip vn">Calendario de obligaciones</span></div>
+    <div class="q q-si step"><b>Si sobra tiempo</b><span class="chip ef">Materiales de formación</span><span class="chip vn">Asistente para el negocio</span></div>
+    <div class="q q-no step"><b>No</b><span class="chip ef">Rehacer lo que IT ya desarrolla</span></div>
+    <div class="ax-x">Coste →</div>
+    <div class="leyenda"><span class="chip ef">Más barato</span><span class="chip mj">Mejor</span><span class="chip vn">Distinto</span></div>
+  </div>
+  <div class="sub step">Mirad los colores. <strong>Si todo es gris, solo estáis ahorrando.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 3 · Ficha de solución" data-title="La ficha de solución"><div class="inner">
+  <div class="kicker">La ficha de solución</div>
+  <div class="ficha">
+    <div><i>01</i><b>Problema</b>Qué pasa hoy y a quién</div>
+    <div><i>02</i><b>Tipo</b>Más barato, mejor o distinto</div>
+    <div><i>03</i><b>Herramienta</b>Cuál, y por qué no otra</div>
+    <div><i>04</i><b>Criterios</b>Qué checklist, guía o plantilla, y quién la mantiene</div>
+    <div><i>05</i><b>Modelo o software</b>Qué necesita un modelo y qué es una regla</div>
+    <div><i>06</i><b>Entrada y salida</b>Qué lee y qué entrega</div>
+    <div><i>07</i><b>Confidencialidad</b>Etiqueta, datos personales y dónde se puede usar</div>
+    <div><i>08</i><b>Lo que decide el abogado</b>Dónde está la persona</div>
+    <div><i>09</i><b>Coste y beneficio</b>Al año, frente a hoy</div>
+    <div><i>10</i><b>Cómo sabéis que acierta</b>Trampas y casos ya revisados</div>
+    <div><i>11</i><b>Lo que hace falta de IT</b>Conexiones, permisos, desarrollo</div>
+    <div class="new"><i>12</i><b>Dueño y primer paso</b>Quién, y qué hace en 30 días</div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-title="Actividad 3 · La ficha"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 3</div>
+    <div class="statement">Elegid uno de vuestros casos <strong>y haced su ficha.</strong></div>
+    <div class="boxes">
+      <div><b>Primero</b>Ponedlo en la matriz. Problema, tipo y herramienta</div>
+      <div><b>Después</b>Criterios, entrada y salida, confidencialidad</div>
+      <div><b>Los números</b>Coste, beneficio y cómo sabéis que acierta</div>
+      <div class="new"><b>Sin esto, no sale</b>Qué necesitáis de IT, quién es el dueño y el primer paso</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="25"></div>
+</div></section>
+
+<section class="slide" data-title="Puesta en común 3"><div class="inner">
+  <div class="act-tag">Actividad 3 · dos minutos por grupo</div>
+  <ul class="lista">
+    <li><span class="n">01</span>El caso y su tipo, en una frase</li>
+    <li><span class="n">02</span>La herramienta, y por qué no otra</li>
+    <li><span class="n">03</span>Qué decide el abogado</li>
+    <li><span class="n">04</span>Cómo sabréis que acierta</li>
+    <li><span class="n">05</span>Lo que necesitáis de IT y el primer paso, con nombre</li>
+  </ul>
+  <div class="sub">La casilla que no sabéis rellenar <strong>es vuestro siguiente paso.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Después de hoy" data-title="Después de hoy"><div class="inner">
+  <div class="kicker">Después de hoy</div>
+  <ul class="lista">
+    <li class="step"><span class="n">01</span>Recogemos las fichas y los encargos que funcionaron</li>
+    <li class="step"><span class="n">02</span>Los priorizamos con vuestra dirección</li>
+    <li class="step"><span class="n">03</span>Arrancamos los primeros, con dueño y con IT</li>
+  </ul>
+</div></section>
+
+<section class="slide negro steps tower" data-chapter="La gráfica de verdad" data-title="La gráfica de verdad">
+  <canvas class="tw-canvas" aria-label="Gráfica: duración de las tareas que una IA termina sola, de cinco minutos en 2023 a cuarenta horas en noviembre de 2026, con una tendencia que llega a 200 horas en julio de 2027"></canvas>
+  <div class="tw-cap"><small>¿Cuánto dura una tarea que la IA termina sola?</small>2023: cinco minutos. 2025: <b>casi cinco horas.</b></div>
+  <div class="step tw" data-cap="&lt;small&gt;Un año después&lt;/small&gt;Noviembre de 2026: &lt;b&gt;cuarenta horas.&lt;/b&gt;"></div>
+  <div class="step tw" data-cap="&lt;small&gt;Si la tendencia sigue&lt;/small&gt;Julio de 2027: &lt;b class=&quot;r&quot;&gt;doscientas horas.&lt;/b&gt; Cinco semanas de trabajo."></div>
+  <div class="step tw" data-cap="Las predicciones exactas no sirven.&lt;br&gt;&lt;b&gt;La dirección, sí.&lt;/b&gt;"></div>
+  <div class="src">Fuente: METR, noviembre de 2026 · tareas que la IA completa la mitad de las veces · discontinua: tendencia, no medida</div>
+</section>
+
+<section class="slide negro" data-title="El barco"><div class="inner">
+  <div class="statement">El barco va a zarpar, con o sin nosotros.<br><strong>Mejor estar <span class="crt-accent" data-text="a bordo." style="font-weight:700">a bordo.</span></strong></div>
+</div></section>
+
+<section class="slide cover" data-chapter="Gracias"><div class="inner">
+  <div class="gigante">Gracias.</div>
+  <div class="presenter">Javier Fuentes Ibáñez</div>
+</div>
+<img class="brand" src="img/engie-logo.png" alt="ENGIE">
+</section>
+
+<script src="stage.js"></script>
+<script src="tower.js"></script>
+</body>
+</html>
