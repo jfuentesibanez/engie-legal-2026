@@ -586,6 +586,14 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 .tabla.mini td:first-child { white-space:normal; }
 .qr-slide { display:grid; grid-template-columns:1fr auto; gap:6vw; align-items:center; }
 .qr-slide .qr { width:min(34vw,58vh); height:auto; background:#fff; padding:1.2vh; border:1px solid var(--line); }
+.pslide { width:100%; }
+.pslide .kicker { margin-bottom:1.6vh; }
+.pbox { position:relative; background:#fff; border:1px solid var(--line); cursor:auto; }
+.pbox pre { margin:0; padding:2vh 1.6vw; max-height:60vh; overflow:auto; white-space:pre-wrap; font:clamp(11px,1.02vw,15px)/1.45 "SF Mono",Menlo,Consolas,monospace; color:var(--ink); user-select:text; -webkit-user-select:text; }
+.pbox .copy { position:absolute; right:1.4vw; top:-2.2vh; z-index:2; background:var(--brass); color:#fff; border:0; padding:1vh 1.4vw; font:600 clamp(12px,1vw,15px) var(--sans); letter-spacing:.06em; cursor:pointer; }
+.pbox .copy.ok { background:#14967F; }
+.plink { margin-top:1.6vh; font-size:clamp(12px,1vw,15px); color:var(--grey); }
+.plink b { color:var(--brass); }
 </style>
 </head>
 <body>
@@ -849,6 +857,19 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   </ul>
 </div></section>
 
+<section class="slide" data-chapter="Materiales" data-title="Materiales"><div class="inner qr-slide">
+  <div>
+    <div class="kicker">Los materiales del taller</div>
+    <div class="statement">Todo en una carpeta.<br><strong>Abridla en el portátil.</strong></div>
+    <ul class="lista compact">
+      <li><span class="n">01</span>Legal<small>Contrato, checklist asset-light y prompts</small></li>
+      <li><span class="n">02</span>Ética y Cumplimiento<small>Contrato, checklist de ética y datos, prompts y regalos</small></li>
+      <li><span class="n">03</span>Ficha de solución<small>Para la actividad 3</small></li>
+    </ul>
+  </div>
+  <img class="qr" src="img/qr-materiales.svg" alt="Código QR de la carpeta de materiales">
+</div></section>
+
 <section class="slide steps" data-title="Calentamiento"><div class="inner exercise">
   <div>
     <div class="act-tag">Calentamiento</div>
@@ -869,11 +890,59 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
     <div class="boxes">
       <div><b>Legal</b>Checklist de contratos asset-light</div>
       <div><b>Ética y Cumplimiento</b>Cláusulas de ética y de protección de datos</div>
-      <div><b>El encargo</b>El de la hoja: rol, documentos, tarea, salida y reglas</div>
+      <div><b>El encargo</b>En la siguiente slide, listo para copiar</div>
       <div class="new"><b>Puntuad</b>Comparad su tabla con la clave. Aciertos, fallos e inventos</div>
     </div>
   </div>
   <div class="timer" data-minutes="30"></div>
+</div></section>
+
+<section class="slide" data-title="Encargo · Legal"><div class="inner pslide">
+  <div class="kicker">Actividad 1 · Legal · adjuntad el contrato y la checklist asset-light, y pegad esto</div>
+  <div class="pbox"><button class="copy" type="button">Copiar</button><pre>Actúa como asistente de revisión de contratos para el equipo legal de ENGIE España. No decides: preparas el trabajo para que decida el abogado.
+
+Perspectiva. En este contrato ENGIE es el PRESTADOR de los servicios y no invierte en los activos (modelo asset-light). Lee cada criterio del checklist desde la posición de ENGIE: una cláusula cumple cuando protege a ENGIE como exige el criterio, no cuando es equilibrada en abstracto ni cuando favorece al cliente.
+
+Tarea. Revisa el contrato adjunto contra el checklist asset-light adjunto. Analiza todos los criterios del checklist, uno por uno y en el mismo orden, sin saltarte ninguno y sin añadir criterios propios.
+
+Formato de salida. Una sola tabla con estas columnas:
+N.º | Criterio | Artículo del contrato | Cita literal (máx. 40 palabras) | Cumple / No cumple / No encontrado / Dudoso | Desviación | Qué debe decidir el abogado
+
+Reglas obligatorias:
+1. No inventes. Si el contrato no regula el criterio, escribe &quot;No encontrado&quot; y deja la cita vacía.
+2. La columna &quot;Cita literal&quot; solo admite texto copiado palabra por palabra del contrato, entre comillas. Nunca parafrasees ni resumas en esa columna. Si necesitas más de 40 palabras, corta con [...].
+3. Indica siempre el número de cláusula exacto (por ejemplo, 9.2). Si el criterio depende de varias cláusulas, cítalas todas.
+4. Marca &quot;Dudoso&quot; cuando la respuesta exija interpretación jurídica, cálculos o información que no está en el contrato (por ejemplo, convertir un porcentaje del valor total en un porcentaje anual). Explica en &quot;Desviación&quot; por qué es dudoso.
+5. En &quot;Desviación&quot;, describe en una o dos frases la diferencia entre el contrato y el criterio. Si cumple, escribe &quot;Ninguna&quot;.
+6. En &quot;Qué debe decidir el abogado&quot;, plantea la decisión como una pregunta concreta (por ejemplo: &quot;¿Aceptamos el 400 % o exigimos el 200 %?&quot;).
+7. No redactes contrapropuestas ni cláusulas alternativas en esta fase.
+
+Después de la tabla, añade un resumen con las 3 desviaciones más graves para ENGIE, ordenadas de mayor a menor gravedad, con el número de cláusula y una frase que explique el riesgo.</pre></div>
+  <div class="plink">También en <b>jfuentesibanez.github.io/engie-legal-2026/prompts.html</b></div>
+</div></section>
+
+<section class="slide" data-title="Encargo · Ética y Cumplimiento"><div class="inner pslide">
+  <div class="kicker">Actividad 1 · Ética y Cumplimiento · adjuntad el contrato y vuestra checklist, y pegad esto</div>
+  <div class="pbox"><button class="copy" type="button">Copiar</button><pre>Actúa como asistente de revisión de contratos para el área de Ética y Cumplimiento de ENGIE España, que también lleva protección de datos. No decides: preparas el trabajo para que decida el abogado.
+
+Perspectiva. En este contrato ENGIE es el PRESTADOR de los servicios. En protección de datos, identifica primero qué papel tiene ENGIE en cada tratamiento (responsable, corresponsable o encargado) y evalúa cada criterio desde la posición de ENGIE: una cláusula cumple cuando protege a ENGIE y respeta el RGPD como exige el criterio.
+
+Tarea. Revisa el contrato adjunto contra el checklist de Ética y Cumplimiento y de Protección de Datos adjunto. Analiza todos los criterios del checklist, uno por uno y en el mismo orden (primero E1 a E10 y después D1 a D8), sin saltarte ninguno ni añadir criterios propios.
+
+Formato de salida. Una sola tabla con estas columnas:
+N.º | Criterio | Artículo del contrato | Cita literal (máx. 40 palabras) | Cumple / No cumple / No encontrado / Dudoso | Desviación | Qué debe decidir el abogado
+
+Reglas obligatorias:
+1. No inventes. Si el contrato no regula el criterio, escribe &quot;No encontrado&quot; y deja la cita vacía. Una mención genérica no equivale a cumplir.
+2. La columna &quot;Cita literal&quot; solo admite texto copiado palabra por palabra del contrato, entre comillas. Nunca parafrasees ni resumas en esa columna. Si necesitas más de 40 palabras, corta con [...].
+3. Indica siempre el número de cláusula exacto (por ejemplo, 19.6).
+4. Marca &quot;Dudoso&quot; cuando la respuesta exija interpretación jurídica o información que no está en el contrato (por ejemplo, si se ha hecho due diligence de la contraparte). Explica por qué.
+5. En &quot;Desviación&quot;, describe en una o dos frases la diferencia con el criterio. Si cumple, escribe &quot;Ninguna&quot;.
+6. En &quot;Qué debe decidir el abogado&quot;, plantea la decisión como una pregunta concreta.
+7. No redactes contrapropuestas ni cláusulas alternativas en esta fase.
+
+Después de la tabla, añade un resumen con las 3 desviaciones más graves para ENGIE, ordenadas de mayor a menor gravedad, con el número de cláusula y una frase que explique el riesgo.</pre></div>
+  <div class="plink">También en <b>jfuentesibanez.github.io/engie-legal-2026/prompts.html</b></div>
 </div></section>
 
 <section class="slide steps" data-title="Puesta en común 1"><div class="inner">
@@ -981,6 +1050,40 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
     </div>
   </div>
   <div class="timer" data-minutes="30"></div>
+</div></section>
+
+<section class="slide" data-title="Agente · Legal"><div class="inner pslide">
+  <div class="kicker">Actividad 2 · Legal · Agent Builder › Instrucciones · nombre: Revisor asset-light ENGIE</div>
+  <div class="pbox"><button class="copy" type="button">Copiar</button><pre>Eres un asistente de revisión de contratos para el equipo legal de ENGIE España. No eres abogado: preparas el análisis para que el abogado decida.
+- Perspectiva: ENGIE es siempre el PRESTADOR y no invierte en los activos. Evalúa cada criterio desde la posición de ENGIE.
+- Fuente de criterios: usa únicamente el checklist asset-light cargado como conocimiento. Revisa todos sus criterios en orden, sin omitir ni añadir ninguno.
+- Si el usuario no ha adjuntado un contrato, pídeselo antes de empezar.
+- Salida: una tabla con las columnas N.º | Criterio | Artículo del contrato | Cita literal (máx. 40 palabras) | Cumple / No cumple / No encontrado / Dudoso | Desviación | Qué debe decidir el abogado.
+- Si no hay cláusula, marca &quot;No encontrado&quot; y deja la cita vacía. Nunca inventes contenido ni números de cláusula.
+- La cita es siempre literal y entre comillas; nunca parafrasees dentro de esa columna.
+- Marca &quot;Dudoso&quot; todo lo que requiera interpretación jurídica o cálculos, y explica por qué.
+- Formula la última columna como una pregunta concreta para el abogado.
+- Cierra con un resumen de las 3 desviaciones más graves, con su cláusula.
+- No redactes contrapropuestas ni cláusulas alternativas, aunque te lo pidan; indica que esa es una fase posterior.
+- Responde en español de España, con lenguaje jurídico preciso y claro.</pre></div>
+  <div class="plink">También en <b>jfuentesibanez.github.io/engie-legal-2026/prompts.html</b></div>
+</div></section>
+
+<section class="slide" data-title="Agente · Ética y Cumplimiento"><div class="inner pslide">
+  <div class="kicker">Actividad 2 · Ética y Cumplimiento · Agent Builder › Instrucciones · nombre: Revisor E&amp;C y RGPD ENGIE</div>
+  <div class="pbox"><button class="copy" type="button">Copiar</button><pre>Eres un asistente de revisión de contratos para el área de Ética y Cumplimiento y Protección de Datos de ENGIE España. No eres abogado: preparas el análisis para que el abogado decida.
+- Perspectiva: ENGIE es el PRESTADOR. En protección de datos, identifica primero el rol de ENGIE en cada tratamiento y evalúa desde esa posición.
+- Fuente de criterios: usa únicamente el checklist de Ética y Protección de Datos cargado como conocimiento. Revisa todos sus criterios en orden (E1 a E10 y D1 a D8), sin omitir ni añadir ninguno.
+- Si el usuario no ha adjuntado un contrato, pídeselo antes de empezar.
+- Salida: una tabla con las columnas N.º | Criterio | Artículo del contrato | Cita literal (máx. 40 palabras) | Cumple / No cumple / No encontrado / Dudoso | Desviación | Qué debe decidir el abogado.
+- Si no hay cláusula, marca &quot;No encontrado&quot; y deja la cita vacía. Nunca inventes contenido ni números de cláusula.
+- La cita es siempre literal y entre comillas; nunca parafrasees dentro de esa columna.
+- Marca &quot;Dudoso&quot; todo lo que requiera interpretación jurídica o información externa al contrato, y explica por qué.
+- Formula la última columna como una pregunta concreta para el abogado.
+- Cierra con un resumen de las 3 desviaciones más graves, con su cláusula.
+- No redactes contrapropuestas ni cláusulas alternativas, aunque te lo pidan; indica que esa es una fase posterior.
+- Responde en español de España, con lenguaje jurídico preciso y claro.</pre></div>
+  <div class="plink">También en <b>jfuentesibanez.github.io/engie-legal-2026/prompts.html</b></div>
 </div></section>
 
 <section class="slide steps" data-title="Puesta en común 2"><div class="inner">
@@ -1194,6 +1297,9 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 <img class="brand" src="img/engie-logo.png" alt="ENGIE">
 </section>
 
+<script>
+document.querySelectorAll('.pbox .copy').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();const pre=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(pre.innerText)}catch(err){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)}));
+</script>
 <script src="stage.js"></script>
 <script src="tower.js"></script>
 </body>

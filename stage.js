@@ -204,7 +204,7 @@
     else if (e.key === '?') help.showModal();
   });
   document.addEventListener('click', e => {
-    if (e.target.closest('button,a,input,dialog,nav,video') || chapters.open || help.open) return;
+    if (e.target.closest('button,a,input,dialog,nav,video,.pbox') || chapters.open || help.open) return;
     if (document.body.classList.contains('is-blackout')) { document.body.classList.remove('is-blackout'); return; }
     advance(e.clientX < innerWidth * .2 ? -1 : 1);
   });
