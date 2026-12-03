@@ -16,7 +16,7 @@
 ## Reutilizadas del deck de ENGIE IT
 - **Context rot:** NoLiMa (Modarressi et al., Adobe, 2025, arXiv 2502.05167): a 32K, 10 de 12 modelos bajo el 50 % de su base; GPT-4o 99,3 % → 69,7 %. RULER (NVIDIA, 2024). Chroma, "Context Rot" (2025). 32.000 tokens ≈ 50 páginas a unos 600 tokens por página.
 - **Tragaperras y 52 ejecuciones emparejadas:** Thomas Dullien, BlueHat Asia 2026.
-- **Lo predecible, al software de siempre:** Alex Komoroske, noviembre de 2026.
+- **Lo predecible, al software de siempre:** idea de Alex Komoroske, «Bits and Bobs» (9/11/2026): gastar tokens solo en lo sorprendente. La frase de la slide es nuestra, no una cita literal.
 - **Regla de dos de tres:** equipo de seguridad de IA de Meta, octubre de 2025.
 - **Gráfica METR:** horizonte de tarea al 50 %, actualización del 20/11/2026. https://metr.org/blog/2026-11-20-q4-2026-capability-update/
 - **Ilustraciones** (`art-*.png`): generadas con IA para el deck de CDP.
