@@ -25,3 +25,8 @@
 - **Herramientas, casos y equipos:** tutorías con Legal y con Ética y Cumplimiento, y correos de preparación (24/11–1/12/2026). Sin cifras internas en pantalla salvo las que dieron ellos: unas 150 sociedades (actas) y unas 300 due diligence de terceros al año.
 - **Ejemplo calculado (due diligence):** cifras ilustrativas; 3 h por informe es una suposición para que la sala ponga las suyas.
 - **Trampa de la perspectiva y 150 % / 750 %:** de la checklist asset-light del Grupo y del contrato ficticio del ejercicio.
+
+## NSA y criptografía postcuántica (slide «Ayer, la NSA»)
+- NSA, «NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems», 2/12/2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+- Las empresas de IA, sin nombrar, comunicaron «recent discoveries» que afectan a ciertos sistemas criptográficos actuales. La declaración conjunta ONCD, NSA y CISA dice que no suponen una amenaza «immediate and widespread».
+- Cobertura: Decrypt (https://decrypt.co/384450/nsa-urges-post-quantum-cryptography-ai-discoveries) y Security Magazine (https://www.securitymagazine.com/articles/102759-nsa-urges-immediate-transition-to-post-quantum-cryptography).
